@@ -1,3 +1,108 @@
+hcvl-framework (0.0.3-17)  nitrux; urgency=medium
+
+  * Move the five policy dialogs into qml/views.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 17:45:32 -0600
+
+hcvl-framework (0.0.3-16)  nitrux; urgency=medium
+
+  * Load policy dialogs through the shared main.qml entry point.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 17:44:48 -0600
+
+hcvl-framework (0.0.3-15)  nitrux; urgency=medium
+
+  * Move terminal policy messages into the CLI implementation.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 17:43:19 -0600
+
+hcvl-framework (0.0.3-14)  nitrux; urgency=medium
+
+  * Define each policy dialog in QML and share the dialog window and cards.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 17:34:29 -0600
+
+hcvl-framework (0.0.3-13)  nitrux; urgency=medium
+
+  * Restore the MauiKit dialog window and constrain it to its content size.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 17:26:06 -0600
+
+hcvl-framework (0.0.3-12)  nitrux; urgency=medium
+
+  * Widen policy dialogs, adapt their layout and use package MIME icons.
+  * Initialize application identifiers, translations and MauiKit before loading QML.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 17:21:57 -0600
+
+hcvl-framework (0.0.3-11)  nitrux; urgency=medium
+
+  * Enable window transparency and style dialog cards after Maui Settings.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 17:03:16 -0600
+
+hcvl-framework (0.0.3-10)  nitrux; urgency=medium
+
+  * Present policy dialogs using the MauiKit layout of the Nitrux PolicyKit agent.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 17:01:29 -0600
+
+hcvl-framework (0.0.3-9)  nitrux; urgency=medium
+
+  * Resolve MauiKit controls installed in the QML import directory.
+  * Add mock previews for the five policy dialogs.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 06:01:23 -0600
+
+hcvl-framework (0.0.3-8)  nitrux; urgency=medium
+
+  * Use explicit Qt string and character literals with KDE compiler settings.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 05:31:58 -0600
+
+hcvl-framework (0.0.3-7)  nitrux; urgency=medium
+
+  * Require terminal confirmation before executing an unmanaged AppImage.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 05:30:21 -0600
+
+hcvl-framework (0.0.3-6)  nitrux; urgency=medium
+
+  * Show -f in the file interceptor usage message.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 05:27:55 -0600
+
+hcvl-framework (0.0.3-5)  nitrux; urgency=medium
+
+  * Remove the -P option. Package-manager links select the policy by name.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 05:20:39 -0600
+
+hcvl-framework (0.0.3-4)  nitrux; urgency=medium
+
+  * Rename the executable to hcvl and select its policies with -S, -F and -P.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 05:11:49 -0600
+
+hcvl-framework (0.0.3-3)  nitrux; urgency=medium
+
+  * Install hcvl-framework as the sole command and retarget existing package policy links.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 05:10:00 -0600
+
+hcvl-framework (0.0.3-2)  nitrux; urgency=medium
+
+  * Follow Cinderward’s source layout, CMake configuration and Debian build workflow.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 12:01:00 -0600
+
+hcvl-framework (0.0.3-1)  nitrux; urgency=medium
+
+  * Port the three host policy commands to a shared C++ executable with MauiKit dialogs.
+  * Remove the initramfs AVX2 check.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 27 Nov 2026 12:00:00 -0600
+
 hcvl-framework (0.0.2-1)  nitrux; urgency=medium
 
   * Rebuild.

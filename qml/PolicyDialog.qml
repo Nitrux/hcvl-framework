@@ -1,0 +1,91 @@
+import QtQuick
+import QtQuick.Window
+import QtQuick.Controls
+import QtQuick.Layouts
+import org.mauikit.controls as Maui
+
+Maui.DialogWindow {
+    id: window
+    property bool accepted: false
+    property string summary
+    property bool confirmExecution: false
+    property string acceptText: qsTr("OK")
+    property alias cards: cardColumn.data
+    color: "transparent"
+    background: null
+    readonly property int dialogWidth: Math.min(Screen.desktopAvailableWidth, Maui.Style.units.gridUnit * 44)
+    readonly property int dialogHeight: Math.min(Screen.desktopAvailableHeight, body.implicitHeight + page.footBar.implicitHeight)
+    width: dialogWidth
+    minimumWidth: dialogWidth
+    maximumWidth: dialogWidth
+    height: dialogHeight
+    minimumHeight: dialogHeight
+    maximumHeight: dialogHeight
+
+    Maui.WindowBlur {
+        view: window
+        geometry: Qt.rect(0, 0, window.width, window.height)
+        windowRadius: Maui.Style.radiusV
+        enabled: true
+    }
+
+    page.background: Rectangle {
+        anchors.fill: parent
+        color: Maui.Theme.backgroundColor
+        radius: Maui.Style.radiusV
+        opacity: 0.76
+    }
+
+    page.flickable: body.flickable
+    page.headBar.visible: false
+    page.footBar.visible: true
+    page.footBar.background: null
+    page.footBar.preferredHeight: Maui.Style.rowHeightAlt
+    page.footBar.topPadding: Maui.Style.defaultPadding
+    page.footBar.bottomPadding: Maui.Style.defaultPadding
+    page.footBar.forceCenterMiddleContent: true
+    page.footBar.middleContent: RowLayout {
+        uniformCellSizes: true
+        spacing: Maui.Style.space.small
+        Button {
+            Layout.fillWidth: true
+            visible: confirmExecution
+            text: qsTr("Cancel")
+            onClicked: window.close()
+        }
+        Button {
+            Layout.fillWidth: true
+            text: window.acceptText
+            Maui.Controls.status: confirmExecution ? Maui.Controls.Positive : Maui.Controls.Normal
+            onClicked: {
+                window.accepted = true
+                window.close()
+            }
+        }
+    }
+
+    Maui.ScrollColumn {
+        id: body
+        anchors.fill: parent
+        background: null
+        clip: true
+        spacing: Maui.Style.space.small
+
+        Maui.SectionHeader {
+            Layout.fillWidth: true
+            text1: window.title
+            text2: window.summary
+            label1.font.bold: true
+            label1.horizontalAlignment: Text.AlignHCenter
+            label2.font: Maui.Style.defaultFont
+            label2.horizontalAlignment: Text.AlignHCenter
+            label2.wrapMode: Text.WordWrap
+        }
+
+        ColumnLayout {
+            id: cardColumn
+            Layout.fillWidth: true
+            spacing: Maui.Style.space.small
+        }
+    }
+}

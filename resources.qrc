@@ -1,0 +1,15 @@
+<!DOCTYPE RCC>
+<RCC>
+    <qresource prefix="/">
+        <file>qml/main.qml</file>
+        <file>qml/views/AppImageDialog.qml</file>
+        <file>qml/DetailsCard.qml</file>
+        <file>qml/views/HardwareDialog.qml</file>
+        <file>qml/views/LegacyPackageDialog.qml</file>
+        <file>qml/views/PackageManagerDialog.qml</file>
+        <file>qml/PolicyCard.qml</file>
+        <file>qml/PolicyDialog.qml</file>
+        <file>qml/RequestCard.qml</file>
+        <file>qml/views/VirtualMachineDialog.qml</file>
+    </qresource>
+</RCC>

@@ -1,9 +1,7 @@
 # Hardware Compatibility Validation Layer (HCVL)
 
-A framework that ensures that Nitrux runs in a predictable, supportable, and well-understood environment. It reduces ambiguity by validating four key areas:
+A framework that ensures that Nitrux runs in a predictable, supportable, and well-understood environment. It reduces ambiguity by validating three key areas:
 
-- CPU capability validation:
-    - HCVL ensures the system runs only on processors that support the required instruction set. If the requirement fails, the system stops early in boot and explains why. Early validation prevents users from running into subtle breakage later.
 - GPU and ISO alignment:
     - HCVL verifies that the hardware graphics stack matches the ISO variant (Mesa or NVIDIA). If it detects a mismatch, HCVL informs the user early before the graphical session starts. Early notification avoids confusing failures and improves support clarity.
 - Environment and resource awareness:

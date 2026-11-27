@@ -2,12 +2,12 @@ Source: hcvl-framework
 Section: misc
 Priority: optional
 Maintainer: Uri Herrera <uri_herrera@nxos.org>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, qt6-base-dev, qt6-declarative-dev, libkf6coreaddons-dev, libkf6i18n-dev, libkf6windowsystem-dev, mauikit (>= 4.0.5)
 Standards-Version: 4.6.2
 Homepage: http://nxos.org
 
 
 Package: hcvl-framework
-Architecture: all
-Depends: ${shlibs:Depends}, ${misc:Depends}, openrc, initramfs-tools
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, openrc, mauikit (>= 4.0.5), file, xdg-utils, libnotify-bin, util-linux, pciutils
 Description: A framework that ensures that Nitrux runs in a well-understood environment.

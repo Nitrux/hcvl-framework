@@ -1,0 +1,316 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright 2024-2026 Nitrux Latinoamericana S.C.
+
+#include "policybackend.h"
+
+#include <KLocalizedString>
+#include <MauiKit4/Core/mauiapp.h>
+
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QGuiApplication>
+#include <QVariant>
+#include <QProcess>
+#include <QQmlAbstractUrlInterceptor>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include <QRegularExpression>
+#include <QTextStream>
+#include <QThread>
+#include <unistd.h>
+
+using namespace Qt::StringLiterals;
+
+static QString readText(const QString &path)
+{
+    QFile file(path);
+    return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
+}
+
+static bool graphical()
+{
+    return !qEnvironmentVariableIsEmpty("DISPLAY") || !qEnvironmentVariableIsEmpty("WAYLAND_DISPLAY");
+}
+
+// MauiKit registers resource URLs even when its QML files are installed on disk.
+class MauiControlUrls final : public QQmlAbstractUrlInterceptor
+{
+public:
+    explicit MauiControlUrls(const QStringList &importPaths) : paths(importPaths) {}
+
+    QUrl intercept(const QUrl &url, DataType) override
+    {
+        const QString path = url.path();
+        if (url.scheme() != u"qrc"_s || !path.startsWith(u"/qt/qml/org/mauikit/controls/"_s)
+            || QFile::exists(u":"_s + path))
+            return url;
+        const QString relative = path.mid(QStringLiteral("/qt/qml/").size());
+        for (const auto &root : paths) {
+            if (!QDir::isAbsolutePath(root) || root.startsWith(u':'))
+                continue;
+            const QString file = QDir(root).filePath(relative);
+            if (QFileInfo(file).isFile())
+                return QUrl::fromLocalFile(file);
+        }
+        return url;
+    }
+
+private:
+    const QStringList paths;
+};
+
+enum class DialogResult { Failed, Closed, Accepted };
+
+static DialogResult dialog(const QString &component, const QString &subject = {}, const QVariantList &hardware = {}, const QString &icon = {})
+{
+    int argc = 1;
+    char name[] = "hcvl";
+    char *argv[] = {name, nullptr};
+    QGuiApplication app(argc, argv);
+    app.setOrganizationName(u"Nitrux"_s);
+    app.setOrganizationDomain(u"nxos.org"_s);
+    KLocalizedString::setApplicationDomain("hcvl");
+    MauiApp::instance();
+    QQmlApplicationEngine engine;
+    MauiControlUrls controls(engine.importPathList());
+    engine.addUrlInterceptor(&controls);
+    engine.rootContext()->setContextProperty(u"packageIcon"_s, icon);
+    engine.rootContext()->setContextProperty(u"subject"_s, subject);
+    engine.rootContext()->setContextProperty(u"hardwareRows"_s, hardware);
+    engine.rootContext()->setContextProperty(u"dialogComponent"_s, component);
+    engine.load(QUrl(u"qrc:/qml/main.qml"_s));
+    if (engine.rootObjects().isEmpty() || !engine.rootObjects().first()->property("dialogReady").toBool()) {
+        engine.removeUrlInterceptor(&controls);
+        return DialogResult::Failed;
+    }
+    app.exec();
+    engine.removeUrlInterceptor(&controls);
+    return engine.rootObjects().first()->property("accepted").toBool() ? DialogResult::Accepted : DialogResult::Closed;
+}
+
+static QString output(const QString &program, const QStringList &args = {})
+{
+    QProcess process;
+    process.start(program, args);
+    if (!process.waitForFinished(-1) || process.exitCode() != 0)
+        return {};
+    return QString::fromLocal8Bit(process.readAllStandardOutput()).trimmed();
+}
+
+static void logEvent(const QString &file, const QString &event)
+{
+    QDir().mkpath(u"/var/log/nitrux"_s);
+    QFile log(u"/var/log/nitrux/"_s + file);
+    if (log.open(QIODevice::WriteOnly | QIODevice::Append)) {
+        const QString user = qEnvironmentVariableIsEmpty("SUDO_USER")
+            ? qEnvironmentVariable("USER") : qEnvironmentVariable("SUDO_USER");
+        const auto now = QDateTime::currentDateTime();
+        QTextStream(&log) << now.toOffsetFromUtc(now.offsetFromUtc()).toString(Qt::ISODate)
+            << ' ' << event << " USER: " << user << '\n';
+    }
+}
+
+static QString terminalMessage(const QString &name)
+{
+    QString dist = QRegularExpression(u"(?m)^PRETTY_NAME=([^\n]+)"_s).match(readText(u"/etc/os-release"_s)).captured(1);
+    dist.remove(u'"');
+    QString text = u"\n"
+        u"                          =\n"
+        u"                          =     .\n"
+        u"                          =     .:::\n"
+        u"::+.      ....:......     =         :::\n"
+        u"%+-#=  ..:    :-:    .    =            :::.\n"
+        u"--#-=-- --    .:#---.     =            .=#%#=\n"
+        u"- .**=#= :      *    .    =         :+#%%%#=.\n"
+        u"-   -# =#.    --     .    =      :+%%%%*-.\n"
+        u"        ..  ..  ....      =   -+%%%%*-\n"
+        u"                          =-*%%%%+:\n"
+        u"                          +%%#+:\n"
+        u"\n"
+        u"\n"
+        u"$dist\n"
+        u"\n"
+        u"(c) $fecha Some Rights Reserved. Made by $vendor\n"
+        u"\n"
+        u"\n"_s;
+    if (name == u"package"_s) {
+        text += u"\033[1;33m######################################################\033[0m\n"
+            u"\033[1;33m# Usage of $CMD is not supported on the host system. #\033[0m\n"
+            u"\033[1;33m######################################################\033[0m\n"
+            u"\n"
+            u"Nitrux focuses on user-centric, rootless software management.\n"
+            u"\n"
+            u"Use \033[1mAppBoxes\033[0m, \033[1mFlatpak\033[0m, or \033[1mDistrobox\033[0m for tasks requiring a package manager, such as compiling or workflow transition.\n"_s;
+    } else {
+        text += u"\033[1;33m#####################################################\033[0m\n"
+            u"\033[1;33m# $header #\033[0m\n"
+            u"\033[1;33m#####################################################\033[0m\n"
+            u"\n"
+            u"$message\n"
+            u"\n"
+            u"Nitrux focuses on user-centric, rootless software management.\n"
+            u"\n"
+            u"Use \033[1mAppBoxes\033[0m, \033[1mFlatpak\033[0m, or \033[1mDistrobox\033[0m.\n"_s;
+    }
+    text += u"\n"
+        u"For details, see the documentation:\n"
+        u"  \033[1;37m\033[4m$software_management_url\033[0m\033[0m\n"
+        u"\n"_s;
+    return text.replace(u"$software_management_url"_s, u"https://nxos.org/documentation/software-management/"_s)
+        .replace(u"$vendor"_s, u"Nitrux Latinoamericana S.C."_s)
+        .replace(u"$fecha"_s, QString::number(QDate::currentDate().year()))
+        .replace(u"$dist"_s, dist.isEmpty() ? u"Nitrux"_s : dist);
+}
+
+int packagePolicy(const QString &cmd)
+{
+    if (access("/var/log", W_OK) == 0)
+        logEvent(u"hcvl-pkg-manager.log"_s, u"BLOCKED: "_s + cmd);
+    if (geteuid() != 0 && graphical())
+        dialog(u"PackageManagerDialog"_s, cmd);
+    else
+        QTextStream(stdout) << terminalMessage(u"package"_s).replace(u"$CMD"_s, cmd);
+    return 1;
+}
+
+int intercept(const QString &path)
+{
+    QFileInfo file(path);
+    if (path.isEmpty() || !file.exists()) {
+        QTextStream(stdout) << (path.isEmpty() ? u"Usage: hcvl -f <filename>"_s
+                                               : u"Error: File not found: "_s + path) << '\n';
+        return 1;
+    }
+    const QString mime = output(u"file"_s, {u"--mime-type"_s, u"-b"_s, u"--"_s, path});
+    const QString name = file.fileName();
+    const bool package = mime == u"application/vnd.debian.binary-package"_s
+        || mime == u"application/x-debian-package"_s || mime == u"application/x-rpm"_s;
+    const bool appImage = mime == u"application/x-iso9660-appimage"_s || mime == u"application/vnd.appimage"_s;
+    const bool gui = geteuid() != 0 && graphical();
+    if (package || (!appImage && (path.endsWith(u".deb"_s) || path.endsWith(u".rpm"_s)))) {
+        logEvent(u"hcvl-file-interceptor.log"_s, u"BLOCKED: LEGACY_PKG FILE: "_s + name);
+        if (gui) {
+            const bool rpm = mime == u"application/x-rpm"_s || (!package && path.endsWith(u".rpm"_s));
+            dialog(u"LegacyPackageDialog"_s, name, {}, rpm ? u"application-x-rpm"_s : QString());
+        } else
+            QTextStream(stdout) << terminalMessage(u"legacy"_s).replace(u"$header"_s, u"Restricted Format"_s)
+                .replace(u"$message"_s, u"Usage of "_s + name + u" is not supported on the host system."_s);
+        return 1;
+    }
+    if (appImage || path.endsWith(u".AppImage"_s) || path.endsWith(u".appimage"_s)) {
+        logEvent(u"hcvl-file-interceptor.log"_s, u"WARNING: UNMANAGED_APPIMAGE FILE: "_s + name);
+        if (gui && dialog(u"AppImageDialog"_s, name) != DialogResult::Accepted)
+            return 1;
+        if (!gui) {
+            QTextStream prompt(stderr);
+            prompt << "Unmanaged AppImage: " << name << '\n';
+            if (!isatty(STDIN_FILENO)) {
+                prompt << "Execution requires confirmation in a terminal.\n";
+                return 1;
+            }
+            prompt << (geteuid() == 0 ? "Execute as root?" : "Execute this file?") << " [y/N] " << Qt::flush;
+            const QString answer = QTextStream(stdin).readLine().trimmed().toLower();
+            if (answer != u"y"_s && answer != u"yes"_s)
+                return 1;
+        }
+        if (QProcess::execute(u"chmod"_s, {u"+x"_s, u"--"_s, path}) != 0)
+            return 1;
+        if (gui)
+            return QProcess::startDetached(file.absoluteFilePath(), {}) ? 0 : 1;
+        const QByteArray executable = QFile::encodeName(file.absoluteFilePath());
+        execl(executable.constData(), executable.constData(), static_cast<char *>(nullptr));
+        return 1;
+    }
+    execl("/usr/bin/xdg-open", "xdg-open", QFile::encodeName(path).constData(), static_cast<char *>(nullptr));
+    return 1;
+}
+
+static QString field(const QString &text, const QString &label)
+{
+    return QRegularExpression(u"(?m)^"_s + QRegularExpression::escape(label) + u":[ \t]*([^\n]*)"_s)
+        .match(text).captured(1).trimmed();
+}
+
+static DialogResult hardwareDialog(const QString &cpuModel, bool avx2, int cores, int threads,
+                                   qint64 ram, const QString &gpu, int vram)
+{
+    QVariantList rows;
+    auto addRow = [&rows](const QString &label, const QString &minimum, const QString &detected, bool low = false) {
+        rows.append(QVariantMap{{u"label"_s, label}, {u"minimum"_s, minimum}, {u"detected"_s, detected}, {u"low"_s, low}});
+    };
+    addRow(u"CPU"_s, u"x86_64 with AVX2"_s, cpuModel);
+    addRow(u"AVX2 Support"_s, u"Yes"_s, avx2 ? u"Yes"_s : u"No"_s);
+    addRow(u"Physical Cores"_s, u"4"_s, QString::number(cores), cores < 4);
+    addRow(u"Threads"_s, u"4"_s, QString::number(threads), threads < 4);
+    addRow(u"RAM"_s, u"4 GB"_s, QString::number(ram / 1024.0, 'f', 1) + u" GB"_s, ram < 4096);
+    addRow(u"GPU"_s, u"Mesa or NVIDIA (OKM)"_s, gpu);
+    addRow(u"VRAM"_s, u"512 MB"_s, vram ? QString::number(vram) + u" MB"_s : u"Unknown"_s, vram > 0 && vram < 512);
+    return dialog(u"HardwareDialog"_s, {}, rows);
+}
+
+int mockDialog(const QString &scenario)
+{
+    DialogResult result;
+    if (scenario == u"hardware"_s)
+        result = hardwareDialog(u"Example CPU"_s, true, 2, 4, 2048, u"Example GPU"_s, 256);
+    else if (scenario == u"vm"_s)
+        result = dialog(u"VirtualMachineDialog"_s);
+    else if (scenario == u"package"_s)
+        result = dialog(u"PackageManagerDialog"_s, u"apt"_s);
+    else if (scenario == u"legacy"_s)
+        result = dialog(u"LegacyPackageDialog"_s, u"example.deb"_s);
+    else if (scenario == u"appimage"_s)
+        result = dialog(u"AppImageDialog"_s, u"example.AppImage"_s);
+    else {
+        QTextStream(stderr) << "Mock dialogs: appimage, legacy, package, vm, hardware\n";
+        return 1;
+    }
+    return result == DialogResult::Failed ? 1 : 0;
+}
+
+int systemUseCase()
+{
+    qputenv("LC_ALL", "C");
+    const QString cpu = readText(u"/proc/cpuinfo"_s);
+    const QRegularExpression vm(u"VirtualBox|VMware|KVM|Bochs|QEMU|Standard PC|Virtual Machine"_s,
+                                QRegularExpression::CaseInsensitiveOption);
+    if (cpu.contains(u"hypervisor"_s) || vm.match(readText(u"/sys/class/dmi/id/product_name"_s)).hasMatch()) {
+        QThread::sleep(5);
+        if (QProcess::execute(u"notify-send"_s, {u"-a"_s, u"System Message"_s, u"-u"_s, u"critical"_s, u"-i"_s, u"dialog-warning"_s,
+                u"-w"_s, u"-A"_s, u"Understood=Understood"_s, u"VM Detected"_s,
+                u"Nitrux is running in a Virtual Machine; performance and experience will be severely limited.\n\nDismiss this notification to view the virtualization policy."_s}) != 0)
+            return 1;
+        if (graphical())
+            dialog(u"VirtualMachineDialog"_s);
+        if (QProcess::execute(u"loginctl"_s, {u"reboot"_s}) == 0)
+            return 0;
+        return QProcess::execute(u"hyprctl"_s, {u"dispatch"_s, u"exit"_s}) == 0 ? 0 : 1;
+    }
+
+    const QString topology = output(u"lscpu"_s);
+    const int cores = field(topology, u"Core(s) per socket"_s).toInt();
+    const int threads = field(topology, u"CPU(s)"_s).toInt();
+    const qint64 ram = field(readText(u"/proc/meminfo"_s), u"MemTotal"_s).section(u' ', 0, 0).toLongLong() / 1024;
+    const QString nvidia = output(u"nvidia-smi"_s, {u"--query-gpu=gpu_name,memory.total"_s,
+        u"--format=csv,noheader,nounits"_s}).section(u'\n', 0, 0);
+    QString gpu = nvidia.section(u',', 0, 0).trimmed();
+    int vram = nvidia.section(u',', 1, 1).trimmed().toInt();
+    if (gpu.isEmpty()) {
+        const auto devices = output(u"lspci"_s).split(u'\n').filter(QRegularExpression(
+            u"vga|3d|display"_s, QRegularExpression::CaseInsensitiveOption));
+        gpu = devices.value(0).section(u": "_s, -1);
+        vram = QRegularExpression(u"video memory:\\s*(\\d+)"_s, QRegularExpression::CaseInsensitiveOption)
+                   .match(output(u"glxinfo"_s)).captured(1).toInt();
+    }
+    const bool lowVram = vram > 0 && vram < 512;
+    if (ram >= 4096 && cores >= 4 && threads >= 4 && !lowVram)
+        return 0;
+    if (QProcess::execute(u"notify-send"_s, {u"-a"_s, u"System Message"_s, u"-u"_s, u"critical"_s, u"--action=Understood"_s,
+            u"-i"_s, u"dialog-warning"_s, u"System Specs Warning"_s,
+            u"This system does not meet the recommended specifications.\n\nDismiss to view details."_s}) != 0 || !graphical())
+        return 1;
+    hardwareDialog(field(topology, u"Model name"_s), cpu.contains(u"avx2"_s), cores, threads, ram, gpu, vram);
+    return 0;
+}
