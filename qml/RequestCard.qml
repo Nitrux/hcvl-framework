@@ -27,6 +27,7 @@ PolicyCard {
             spacing: Maui.Style.space.small
 
             Maui.SectionHeader {
+                id: requestHeader
                 Layout.fillWidth: true
                 text1: card.heading
                 text2: card.description
@@ -35,6 +36,7 @@ PolicyCard {
             }
             Label {
                 Layout.fillWidth: true
+                Layout.leftMargin: requestHeader.leftPadding
                 visible: card.subjectText.length > 0
                 text: card.subjectText
                 textFormat: Text.PlainText

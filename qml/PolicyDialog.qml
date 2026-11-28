@@ -92,6 +92,7 @@ Maui.DialogWindow {
             Layout.fillWidth: true
             text1: window.title
             text2: window.summary
+            label1.font.pointSize: Maui.Style.defaultFont.pointSize + 2
             label1.font.bold: true
             label1.horizontalAlignment: Text.AlignHCenter
             label2.font: Maui.Style.defaultFont
