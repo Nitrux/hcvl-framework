@@ -18,9 +18,26 @@ Maui.DialogWindow {
     width: dialogWidth
     minimumWidth: dialogWidth
     maximumWidth: dialogWidth
-    height: dialogHeight
-    minimumHeight: dialogHeight
-    maximumHeight: dialogHeight
+    property int frameHeight
+    height: frameHeight
+    minimumHeight: frameHeight
+    maximumHeight: frameHeight
+
+    Component.onCompleted: frameHeight = dialogHeight
+
+    // Stage layout changes until the GUI-thread phase preceding scene graph sync.
+    onAfterAnimating: {
+        const target = dialogHeight
+        if (frameHeight !== target || contentItem.height !== target) {
+            contentItem.height = target
+            frameHeight = target
+        }
+    }
+
+    onDialogHeightChanged: {
+        if (visible && frameHeight !== dialogHeight)
+            update()
+    }
 
     Maui.WindowBlur {
         view: window
