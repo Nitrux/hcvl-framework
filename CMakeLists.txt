@@ -49,12 +49,15 @@ add_executable(hcvl
     resources.qrc
 )
 
+set_target_properties(hcvl PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
 target_link_libraries(hcvl PRIVATE
     Qt6::Core
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick
     Qt6::QuickControls2
+    KF6::CoreAddons
     KF6::I18n
     MauiKit4
 )
@@ -71,3 +74,9 @@ if(NOT TARGET uninstall)
     add_custom_target(uninstall
         COMMAND ${CMAKE_COMMAND} -P "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake")
 endif()
+
+target_precompile_headers(hcvl PRIVATE
+    <QFile>
+    <QFileInfo>
+    <QTextStream>
+)

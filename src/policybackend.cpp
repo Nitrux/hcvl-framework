@@ -79,9 +79,8 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
     engine.rootContext()->setContextProperty(u"packageIcon"_s, icon);
     engine.rootContext()->setContextProperty(u"subject"_s, subject);
     engine.rootContext()->setContextProperty(u"hardwareRows"_s, hardware);
-    engine.rootContext()->setContextProperty(u"dialogComponent"_s, component);
-    engine.load(QUrl(u"qrc:/qml/main.qml"_s));
-    if (engine.rootObjects().isEmpty() || !engine.rootObjects().first()->property("dialogReady").toBool()) {
+    engine.load(QUrl(u"qrc:/qml/views/"_s + component + u".qml"_s));
+    if (engine.rootObjects().isEmpty()) {
         engine.removeUrlInterceptor(&controls);
         return DialogResult::Failed;
     }
