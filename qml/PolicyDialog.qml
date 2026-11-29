@@ -9,6 +9,8 @@ Maui.DialogWindow {
     property bool accepted: false
     property string summary
     property bool confirmExecution: false
+    property bool showCloseButton: false
+    property bool positiveAction: false
     property string acceptText: qsTr("OK")
     property alias cards: cardColumn.data
     color: "transparent"
@@ -72,8 +74,14 @@ Maui.DialogWindow {
         }
         Button {
             Layout.fillWidth: true
+            visible: window.showCloseButton
+            text: qsTr("Close")
+            onClicked: window.close()
+        }
+        Button {
+            Layout.fillWidth: true
             text: window.acceptText
-            Maui.Controls.status: confirmExecution ? Maui.Controls.Positive : Maui.Controls.Normal
+            Maui.Controls.status: confirmExecution || positiveAction ? Maui.Controls.Positive : Maui.Controls.Normal
             onClicked: {
                 window.accepted = true
                 window.close()

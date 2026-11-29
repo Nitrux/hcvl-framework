@@ -266,7 +266,9 @@ int intercept(const QString &path)
         logEvent(u"hcvl-file-interceptor.log"_s, u"BLOCKED: LEGACY_PKG FILE: "_s + name);
         if (gui) {
             const bool rpm = mime == u"application/x-rpm"_s || (!package && path.endsWith(u".rpm"_s));
-            dialog(u"LegacyPackageDialog"_s, name, {}, rpm ? u"application-x-rpm"_s : QString());
+            if (dialog(u"LegacyPackageDialog"_s, name, {}, rpm ? u"application-x-rpm"_s : QString())
+                == DialogResult::Accepted)
+                QProcess::startDetached(u"/usr/bin/appfinder"_s, {});
         } else
             QTextStream(stdout) << terminalMessage(u"legacy"_s).replace(u"$header"_s, u"Restricted Format"_s)
                 .replace(u"$message"_s, u"Usage of "_s + name + u" is not supported on the host system."_s);
