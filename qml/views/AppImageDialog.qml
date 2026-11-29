@@ -4,21 +4,21 @@ import ".."
 PolicyDialog {
     id: window
     title: qsTr("Unmanaged AppImage")
-    summary: qsTr("Do you want to execute this file?")
+    summary: qsTr("Run this AppImage in a sandbox with a temporary home directory and no network access?")
     confirmExecution: true
-    acceptText: qsTr("Execute")
+    acceptText: qsTr("Run in Sandbox")
 
     cards: [
         RequestCard {
-            heading: qsTr("Run Outside an AppBox")
-            description: qsTr("Running an unmanaged binary may introduce instability or unexpected behavior.")
+            heading: qsTr("AppImage Compatibility")
+            description: qsTr("Nitrux has not verified whether this AppImage runs on Nitrux or integrates with the desktop.")
             iconName: "application-x-executable"
             subjectText: subject
         },
         DetailsCard {
             entries: [
-                { label: qsTr("Managed applications"), value: qsTr("Nitrux guarantees stability and performance only for software running inside managed AppBoxes.") },
-                { label: qsTr("Recommendation"), value: qsTr("Create a custom bundle to run this application safely.") }
+                { label: qsTr("Use AppBoxes"), value: qsTr("AppBoxes are bundles built specifically for Nitrux. Nitrux verifies AppBoxes built from curated NX AppHub Apps definitions for compatibility and desktop integration.") },
+                { label: qsTr("Recommendation"), value: qsTr("Check AppFinder for an AppBox if you need guaranteed compatibility.") }
             ]
         }
     ]

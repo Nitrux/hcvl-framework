@@ -40,7 +40,7 @@ Priority: optional
 Architecture: ${TARGET_ARCH}
 Maintainer: Uri Herrera <uri_herrera@nxos.org>
 Homepage: http://nxos.org
-Depends: libc6, libstdc++6, libgcc-s1, libqt6core6t64, libqt6gui6, libqt6qml6, libkf6coreaddons6, libkf6i18n6, mauikit (>= 4.0.5), qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, openrc, file, xdg-utils, libnotify-bin, util-linux, pciutils
+Depends: libc6, libstdc++6, libgcc-s1, libqt6core6t64, libqt6gui6, libqt6qml6, libkf6coreaddons6, libkf6i18n6, mauikit (>= 4.0.5), qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, openrc, bubblewrap (>= 0.8.0), file, xdg-utils, libnotify-bin, util-linux, pciutils
 Description: A framework that ensures that Nitrux runs in a well-understood environment.
 CONTROL
 

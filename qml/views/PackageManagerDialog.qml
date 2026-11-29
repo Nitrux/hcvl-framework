@@ -3,7 +3,7 @@ import ".."
 
 PolicyDialog {
     id: window
-    title: qsTr("Command blocked")
+    title: qsTr("Command Blocked")
     summary: qsTr("The command was not executed.")
 
     cards: [
@@ -14,7 +14,7 @@ PolicyDialog {
             subjectText: subject
         },
         DetailsCard {
-            documentation: "https://nxos.org/documentation/software-management/"
+            documentation: "https://nxos.org/documentation/software-management/appfinder/"
             entries: [
                 { label: qsTr("AppBoxes"), value: qsTr("GUI applications, CLI tools, utilities, and some window managers.") },
                 { label: qsTr("Flatpak"), value: qsTr("Additional GUI applications.") },

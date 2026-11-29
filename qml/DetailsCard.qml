@@ -25,6 +25,7 @@ PolicyCard {
             Accessible.name: qsTr("Show details")
             onToggled: details.expanded = !details.expanded
             checked: details.expanded
+            enabled: !details.expanded
         }
     }
     Repeater {
@@ -46,6 +47,7 @@ PolicyCard {
         label2.text: details.documentation || ""
         label2.wrapMode: Text.Wrap
         label2.color: Maui.Theme.linkColor
+        label2.font.underline: true
         onClicked: Qt.openUrlExternally(details.documentation)
     }
 }

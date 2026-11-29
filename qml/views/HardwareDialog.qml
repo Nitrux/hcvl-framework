@@ -5,7 +5,7 @@ import ".."
 
 PolicyDialog {
     id: window
-    title: qsTr("System specifications")
+    title: qsTr("System Specifications")
     summary: qsTr("This system falls below the recommended hardware specifications.")
 
     cards: [
@@ -37,7 +37,7 @@ PolicyDialog {
             }
         },
         DetailsCard {
-            documentation: "https://nxos.org/documentation/getting-started/system-requirements/"
+            documentation: "https://nxos.org/documentation/getting-started/system-requirements/minimum/"
             entries: [
                 { label: qsTr("Processor support"), value: qsTr("Nitrux uses software compiled for x86-64-v3. Some older high-end processors may meet the requirements.") },
                 { label: qsTr("Performance"), value: qsTr("Caching and memory tuning cannot compensate for insufficient cores or RAM. Nitrux does not target low-spec hardware.") }

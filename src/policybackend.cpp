@@ -11,6 +11,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QIcon>
 #include <QVariant>
 #include <QProcess>
 #include <QQmlAbstractUrlInterceptor>
@@ -19,6 +20,9 @@
 #include <QRegularExpression>
 #include <QTextStream>
 #include <QThread>
+#include <cerrno>
+#include <fcntl.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 using namespace Qt::StringLiterals;
@@ -69,10 +73,11 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
     char name[] = "hcvl";
     char *argv[] = {name, nullptr};
     QGuiApplication app(argc, argv);
+    app.setWindowIcon(QIcon::fromTheme(u"system-help"_s));
     app.setOrganizationName(u"Nitrux"_s);
     app.setOrganizationDomain(u"nxos.org"_s);
     KLocalizedString::setApplicationDomain("hcvl");
-    MauiApp::instance();
+    MauiApp::instance()->setIconName(u"system-help"_s);
     QQmlApplicationEngine engine;
     MauiControlUrls controls(engine.importPathList());
     engine.addUrlInterceptor(&controls);
@@ -174,6 +179,75 @@ int packagePolicy(const QString &cmd)
     return 1;
 }
 
+static int runSandboxedAppImage(const QFileInfo &file, bool gui)
+{
+    // Copy the image into the sandbox with execute permission. The downloaded
+    // file and its containing directory never need to be mounted or modified.
+    QStringList args = {
+        u"--unshare-all"_s, u"--unshare-user"_s, u"--disable-userns"_s, u"--new-session"_s,
+        u"--cap-drop"_s, u"ALL"_s, u"--clearenv"_s,
+        u"--ro-bind"_s, u"/usr"_s, u"/usr"_s,
+        u"--ro-bind-try"_s, u"/bin"_s, u"/bin"_s,
+        u"--ro-bind-try"_s, u"/lib"_s, u"/lib"_s,
+        u"--ro-bind-try"_s, u"/lib64"_s, u"/lib64"_s,
+        u"--ro-bind-try"_s, u"/etc/fonts"_s, u"/etc/fonts"_s,
+        u"--proc"_s, u"/proc"_s, u"--dev"_s, u"/dev"_s,
+        u"--tmpfs"_s, u"/tmp"_s, u"--dir"_s, u"/home/user"_s,
+        u"--perms"_s, u"0700"_s, u"--dir"_s, u"/run/user/app"_s,
+        u"--setenv"_s, u"XDG_RUNTIME_DIR"_s, u"/run/user/app"_s,
+        u"--setenv"_s, u"HOME"_s, u"/home/user"_s,
+        u"--setenv"_s, u"PATH"_s, u"/usr/bin:/bin"_s,
+        u"--setenv"_s, u"APPIMAGE_EXTRACT_AND_RUN"_s, u"1"_s,
+        u"--chdir"_s, u"/home/user"_s
+    };
+
+    const QString display = qEnvironmentVariable("WAYLAND_DISPLAY");
+    const QString runtime = qEnvironmentVariable("XDG_RUNTIME_DIR");
+    if (!display.isEmpty() && (QDir::isAbsolutePath(display) || QDir::isAbsolutePath(runtime))) {
+        const QString socket = QDir(runtime).filePath(display);
+        struct stat info {};
+        if (::stat(QFile::encodeName(socket).constData(), &info) == 0 && S_ISSOCK(info.st_mode))
+            args << u"--ro-bind"_s << socket << u"/run/user/app/wayland-0"_s
+                 << u"--setenv"_s << u"WAYLAND_DISPLAY"_s << u"wayland-0"_s;
+    }
+
+    QFile image(file.absoluteFilePath());
+    if (!image.open(QIODevice::ReadOnly)) {
+        QTextStream(stderr) << image.errorString() << '\n';
+        if (gui)
+            QProcess::execute(u"/usr/bin/notify-send"_s, {u"-a"_s, u"System Message"_s, u"HCVL"_s, image.errorString()});
+        return 1;
+    }
+
+    const bool hasTerminal = isatty(STDIN_FILENO);
+    if (hasTerminal)
+        args << u"--setenv"_s << u"TERM"_s << qEnvironmentVariable("TERM", u"xterm"_s);
+
+    const int imageFd = image.handle();
+    args << u"--perms"_s << u"0555"_s << u"--file"_s << QString::number(imageFd) << u"/app/image"_s
+         << u"--"_s << u"/app/image"_s;
+    QProcess process;
+    // Bubblewrap consumes the image descriptor during setup. Keep stdin for the application.
+    process.setChildProcessModifier([&process, imageFd] {
+        if (fcntl(imageFd, F_SETFD, 0) == -1)
+            process.failChildProcessModifier("inherit AppImage descriptor", errno);
+    });
+    if (hasTerminal)
+        process.setInputChannelMode(QProcess::ForwardedInputChannel);
+    else
+        process.setStandardInputFile(QProcess::nullDevice());
+    process.setProcessChannelMode(QProcess::ForwardedChannels);
+    process.start(u"/usr/bin/bwrap"_s, args);
+    if (process.waitForFinished(-1) && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0)
+        return 0;
+
+    const QString message = u"The AppImage could not start or exited with an error in the sandbox."_s;
+    QTextStream(stderr) << message << '\n';
+    if (gui)
+        QProcess::execute(u"/usr/bin/notify-send"_s, {u"-a"_s, u"System Message"_s, u"HCVL"_s, message});
+    return process.exitCode() > 0 ? process.exitCode() : 1;
+}
+
 int intercept(const QString &path)
 {
     QFileInfo file(path);
@@ -200,6 +274,10 @@ int intercept(const QString &path)
     }
     if (appImage || path.endsWith(u".AppImage"_s) || path.endsWith(u".appimage"_s)) {
         logEvent(u"hcvl-file-interceptor.log"_s, u"WARNING: UNMANAGED_APPIMAGE FILE: "_s + name);
+        if (geteuid() == 0 || !file.isFile()) {
+            QTextStream(stderr) << "Select a regular AppImage file and run it as a desktop user.\n";
+            return 1;
+        }
         if (gui && dialog(u"AppImageDialog"_s, name) != DialogResult::Accepted)
             return 1;
         if (!gui) {
@@ -209,18 +287,12 @@ int intercept(const QString &path)
                 prompt << "Execution requires confirmation in a terminal.\n";
                 return 1;
             }
-            prompt << (geteuid() == 0 ? "Execute as root?" : "Execute this file?") << " [y/N] " << Qt::flush;
+            prompt << "Run in a sandbox with a temporary home and no network access? [y/N] " << Qt::flush;
             const QString answer = QTextStream(stdin).readLine().trimmed().toLower();
             if (answer != u"y"_s && answer != u"yes"_s)
                 return 1;
         }
-        if (QProcess::execute(u"chmod"_s, {u"+x"_s, u"--"_s, path}) != 0)
-            return 1;
-        if (gui)
-            return QProcess::startDetached(file.absoluteFilePath(), {}) ? 0 : 1;
-        const QByteArray executable = QFile::encodeName(file.absoluteFilePath());
-        execl(executable.constData(), executable.constData(), static_cast<char *>(nullptr));
-        return 1;
+        return runSandboxedAppImage(file, gui);
     }
     execl("/usr/bin/xdg-open", "xdg-open", QFile::encodeName(path).constData(), static_cast<char *>(nullptr));
     return 1;

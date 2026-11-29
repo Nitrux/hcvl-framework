@@ -13,7 +13,7 @@ PolicyDialog {
             iconName: "computer"
         },
         DetailsCard {
-            documentation: "https://nxos.org/documentation/getting-started/system-requirements/"
+            documentation: "https://nxos.org/documentation/getting-started/system-requirements/minimum/"
             entries: [
                 { label: qsTr("Guest integration"), value: qsTr("SPICE integration, the QXL X.Org driver, and Hyper-V modules, daemons, and OpenRC services are no longer included.") },
                 { label: qsTr("Performance"), value: qsTr("Nitrux may run in most hypervisors. Guest configurations and hypervisor quirks can further limit performance.") },
