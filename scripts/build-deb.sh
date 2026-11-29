@@ -29,6 +29,7 @@ cmake --build "$cmake_dir" --parallel "$(nproc)"
 DESTDIR="$stage_dir" cmake --install "$cmake_dir"
 
 install -Dm755 etc/init.d/gpu-vendor-check "$stage_dir/etc/init.d/gpu-vendor-check"
+install -Dm644 data/hcvl.desktop "$stage_dir/usr/share/applications/hcvl.desktop"
 install -Dm644 LICENSE "$stage_dir/usr/share/doc/hcvl-framework/copyright"
 
 mkdir -p "$stage_dir/DEBIAN"
