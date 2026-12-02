@@ -28,7 +28,7 @@ PolicyDialog {
                         Layout.fillWidth: true
                         flat: true
                         label1.text: modelData.label
-                        label2.text: qsTr("Detected: %1 · Minimum: %2").arg(modelData.detected).arg(modelData.minimum)
+                        label2.text: qsTr("Detected: %1 • Minimum: %2").arg(modelData.detected).arg(modelData.minimum)
                         label2.textFormat: Text.PlainText
                         label2.wrapMode: Text.Wrap
                         label2.color: modelData.low ? Maui.Theme.negativeTextColor : Maui.Theme.textColor
