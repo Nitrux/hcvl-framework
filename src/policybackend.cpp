@@ -14,6 +14,7 @@
 #include <QIcon>
 #include <QVariant>
 #include <QProcess>
+#include <QProcessEnvironment>
 #include <QQmlAbstractUrlInterceptor>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -97,6 +98,9 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
 static QString output(const QString &program, const QStringList &args = {})
 {
     QProcess process;
+    auto environment = QProcessEnvironment::systemEnvironment();
+    environment.insert(u"LC_ALL"_s, u"C"_s);
+    process.setProcessEnvironment(environment);
     process.start(program, args);
     if (!process.waitForFinished(-1) || process.exitCode() != 0)
         return {};
@@ -136,17 +140,17 @@ static QString terminalMessage(const QString &name)
         u"\n"
         u"$dist\n"
         u"\n"
-        u"(c) $fecha Some Rights Reserved. Made by $vendor\n"
+        u"$copyright\n"
         u"\n"
         u"\n"_s;
     if (name == u"package"_s) {
         text += u"\033[1;33m######################################################\033[0m\n"
-            u"\033[1;33m# Usage of $CMD is not supported on the host system. #\033[0m\n"
+            u"\033[1;33m# $package_warning #\033[0m\n"
             u"\033[1;33m######################################################\033[0m\n"
             u"\n"
-            u"Nitrux focuses on user-centric, rootless software management.\n"
+            u"$package_message\n"
             u"\n"
-            u"Use \033[1mAppBoxes\033[0m, \033[1mFlatpak\033[0m, or \033[1mDistrobox\033[0m for tasks requiring a package manager, such as compiling or workflow transition.\n"_s;
+            u"$package_advice\n"_s;
     } else {
         text += u"\033[1;33m#####################################################\033[0m\n"
             u"\033[1;33m# $header #\033[0m\n"
@@ -154,17 +158,21 @@ static QString terminalMessage(const QString &name)
             u"\n"
             u"$message\n"
             u"\n"
-            u"Nitrux focuses on user-centric, rootless software management.\n"
+            u"$package_message\n"
             u"\n"
-            u"Use \033[1mAppBoxes\033[0m, \033[1mFlatpak\033[0m, or \033[1mDistrobox\033[0m.\n"_s;
+            u"$general_advice\n"_s;
     }
     text += u"\n"
-        u"For details, see the documentation:\n"
+        u"$documentation_label\n"
         u"  \033[1;37m\033[4m$software_management_url\033[0m\033[0m\n"
         u"\n"_s;
-    return text.replace(u"$software_management_url"_s, u"https://nxos.org/documentation/software-management/"_s)
-        .replace(u"$vendor"_s, u"Nitrux Latinoamericana S.C."_s)
-        .replace(u"$fecha"_s, QString::number(QDate::currentDate().year()))
+    return text.replace(u"$package_warning"_s, i18n("Usage of $CMD is not supported on the host system."))
+        .replace(u"$package_message"_s, i18n("Nitrux focuses on user-centric, rootless software management."))
+        .replace(u"$package_advice"_s, i18n("Use AppBoxes, Flatpak, or Distrobox for tasks requiring a package manager, such as compiling or workflow transition."))
+        .replace(u"$general_advice"_s, i18n("Use AppBoxes, Flatpak, or Distrobox."))
+        .replace(u"$documentation_label"_s, i18n("For details, see the documentation:"))
+        .replace(u"$copyright"_s, i18n("(c) %1 Some Rights Reserved. Made by %2", QString::number(QDate::currentDate().year()), u"Nitrux Latinoamericana S.C."_s))
+        .replace(u"$software_management_url"_s, u"https://nxos.org/documentation/software-management/"_s)
         .replace(u"$dist"_s, dist.isEmpty() ? u"Nitrux"_s : dist);
 }
 
@@ -241,7 +249,7 @@ static int runSandboxedAppImage(const QFileInfo &file, bool gui)
     if (process.waitForFinished(-1) && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0)
         return 0;
 
-    const QString message = u"The AppImage could not start or exited with an error in the sandbox."_s;
+    const QString message = i18n("The AppImage could not start or exited with an error in the sandbox.");
     QTextStream(stderr) << message << '\n';
     if (gui)
         QProcess::execute(u"/usr/bin/notify-send"_s, {u"-a"_s, u"System Message"_s, u"HCVL"_s, message});
@@ -252,8 +260,8 @@ int intercept(const QString &path)
 {
     QFileInfo file(path);
     if (path.isEmpty() || !file.exists()) {
-        QTextStream(stdout) << (path.isEmpty() ? u"Usage: hcvl -f <filename>"_s
-                                               : u"Error: File not found: "_s + path) << '\n';
+        QTextStream(stdout) << (path.isEmpty() ? i18n("Usage: hcvl -f <filename>")
+                                               : i18n("Error: File not found: %1", path)) << '\n';
         return 1;
     }
     const QString mime = output(u"file"_s, {u"--mime-type"_s, u"-b"_s, u"--"_s, path});
@@ -270,26 +278,26 @@ int intercept(const QString &path)
                 == DialogResult::Accepted)
                 QProcess::startDetached(u"/usr/bin/appfinder"_s, {});
         } else
-            QTextStream(stdout) << terminalMessage(u"legacy"_s).replace(u"$header"_s, u"Restricted Format"_s)
-                .replace(u"$message"_s, u"Usage of "_s + name + u" is not supported on the host system."_s);
+            QTextStream(stdout) << terminalMessage(u"legacy"_s).replace(u"$header"_s, i18n("Restricted Format"))
+                .replace(u"$message"_s, i18n("Usage of %1 is not supported on the host system.", name));
         return 1;
     }
     if (appImage || path.endsWith(u".AppImage"_s) || path.endsWith(u".appimage"_s)) {
         logEvent(u"hcvl-file-interceptor.log"_s, u"WARNING: UNMANAGED_APPIMAGE FILE: "_s + name);
         if (geteuid() == 0 || !file.isFile()) {
-            QTextStream(stderr) << "Select a regular AppImage file and run it as a desktop user.\n";
+            QTextStream(stderr) << i18n("Select a regular AppImage file and run it as a desktop user.") << '\n';
             return 1;
         }
         if (gui && dialog(u"AppImageDialog"_s, name) != DialogResult::Accepted)
             return 1;
         if (!gui) {
             QTextStream prompt(stderr);
-            prompt << "Unmanaged AppImage: " << name << '\n';
+            prompt << i18n("Unmanaged AppImage: %1", name) << '\n';
             if (!isatty(STDIN_FILENO)) {
-                prompt << "Execution requires confirmation in a terminal.\n";
+                prompt << i18n("Execution requires confirmation in a terminal.") << '\n';
                 return 1;
             }
-            prompt << "Run in a sandbox with a temporary home and no network access? [y/N] " << Qt::flush;
+            prompt << i18n("Run in a sandbox with a temporary home and no network access? [y/N] ") << Qt::flush;
             const QString answer = QTextStream(stdin).readLine().trimmed().toLower();
             if (answer != u"y"_s && answer != u"yes"_s)
                 return 1;
@@ -313,13 +321,13 @@ static DialogResult hardwareDialog(const QString &cpuModel, bool avx2, int cores
     auto addRow = [&rows](const QString &label, const QString &minimum, const QString &detected, bool low = false) {
         rows.append(QVariantMap{{u"label"_s, label}, {u"minimum"_s, minimum}, {u"detected"_s, detected}, {u"low"_s, low}});
     };
-    addRow(u"CPU"_s, u"x86_64 with AVX2"_s, cpuModel);
-    addRow(u"AVX2 Support"_s, u"Yes"_s, avx2 ? u"Yes"_s : u"No"_s);
-    addRow(u"Physical Cores"_s, u"4"_s, QString::number(cores), cores < 4);
-    addRow(u"Threads"_s, u"4"_s, QString::number(threads), threads < 4);
-    addRow(u"RAM"_s, u"4 GB"_s, QString::number(ram / 1024.0, 'f', 1) + u" GB"_s, ram < 4096);
-    addRow(u"GPU"_s, u"Mesa or NVIDIA (OKM)"_s, gpu);
-    addRow(u"VRAM"_s, u"512 MB"_s, vram ? QString::number(vram) + u" MB"_s : u"Unknown"_s, vram > 0 && vram < 512);
+    addRow(i18n("CPU"), i18n("x86_64 with AVX2"), cpuModel);
+    addRow(i18n("AVX2 Support"), i18n("Yes"), avx2 ? i18n("Yes") : i18n("No"));
+    addRow(i18n("Physical Cores"), i18n("4"), QString::number(cores), cores < 4);
+    addRow(i18n("Threads"), i18n("4"), QString::number(threads), threads < 4);
+    addRow(i18n("RAM"), i18n("4 GB"), QString::number(ram / 1024.0, 'f', 1) + i18n(" GB"), ram < 4096);
+    addRow(i18n("GPU"), i18n("Mesa or NVIDIA (OKM)"), gpu);
+    addRow(i18n("VRAM"), i18n("512 MB"), vram ? QString::number(vram) + i18n(" MB") : i18n("Unknown"), vram > 0 && vram < 512);
     return dialog(u"HardwareDialog"_s, {}, rows);
 }
 
@@ -337,7 +345,7 @@ int mockDialog(const QString &scenario)
     else if (scenario == u"appimage"_s)
         result = dialog(u"AppImageDialog"_s, u"example.AppImage"_s);
     else {
-        QTextStream(stderr) << "Mock dialogs: appimage, legacy, package, vm, hardware\n";
+        QTextStream(stderr) << i18n("Mock dialogs: appimage, legacy, package, vm, hardware") << '\n';
         return 1;
     }
     return result == DialogResult::Failed ? 1 : 0;
@@ -345,15 +353,14 @@ int mockDialog(const QString &scenario)
 
 int systemUseCase()
 {
-    qputenv("LC_ALL", "C");
     const QString cpu = readText(u"/proc/cpuinfo"_s);
     const QRegularExpression vm(u"VirtualBox|VMware|KVM|Bochs|QEMU|Standard PC|Virtual Machine"_s,
                                 QRegularExpression::CaseInsensitiveOption);
     if (cpu.contains(u"hypervisor"_s) || vm.match(readText(u"/sys/class/dmi/id/product_name"_s)).hasMatch()) {
         QThread::sleep(5);
         if (QProcess::execute(u"notify-send"_s, {u"-a"_s, u"System Message"_s, u"-u"_s, u"critical"_s, u"-i"_s, u"dialog-warning"_s,
-                u"-w"_s, u"-A"_s, u"Understood=Understood"_s, u"VM Detected"_s,
-                u"Nitrux is running in a Virtual Machine; performance and experience will be severely limited.\n\nDismiss this notification to view the virtualization policy."_s}) != 0)
+                u"-w"_s, u"-A"_s, u"Understood="_s + i18n("Understood"), i18n("VM Detected"),
+                i18n("Nitrux is running in a Virtual Machine; performance and experience will be severely limited.\n\nDismiss this notification to view the virtualization policy.")}) != 0)
             return 1;
         if (graphical())
             dialog(u"VirtualMachineDialog"_s);
@@ -380,9 +387,9 @@ int systemUseCase()
     const bool lowVram = vram > 0 && vram < 512;
     if (ram >= 4096 && cores >= 4 && threads >= 4 && !lowVram)
         return 0;
-    if (QProcess::execute(u"notify-send"_s, {u"-a"_s, u"System Message"_s, u"-u"_s, u"critical"_s, u"--action=Understood"_s,
-            u"-i"_s, u"dialog-warning"_s, u"System Specs Warning"_s,
-            u"This system does not meet the recommended specifications.\n\nDismiss to view details."_s}) != 0 || !graphical())
+    if (QProcess::execute(u"notify-send"_s, {u"-a"_s, u"System Message"_s, u"-u"_s, u"critical"_s, u"--action=Understood="_s + i18n("Understood"),
+            u"-i"_s, u"dialog-warning"_s, i18n("System Specs Warning"),
+            i18n("This system does not meet the recommended specifications.\n\nDismiss to view details.")}) != 0 || !graphical())
         return 1;
     hardwareDialog(field(topology, u"Model name"_s), cpu.contains(u"avx2"_s), cores, threads, ram, gpu, vram);
     return 0;

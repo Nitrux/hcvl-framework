@@ -3,6 +3,8 @@
 
 #include "policybackend.h"
 
+#include <KLocalizedString>
+
 #include <QFile>
 #include <QFileInfo>
 #include <QSurfaceFormat>
@@ -12,6 +14,7 @@ using namespace Qt::StringLiterals;
 
 int main(int argc, char **argv)
 {
+    KLocalizedString::setApplicationDomain("hcvl");
     QSurfaceFormat format;
     format.setAlphaBufferSize(8);
     QSurfaceFormat::setDefaultFormat(format);
@@ -28,8 +31,6 @@ int main(int argc, char **argv)
     if (action == u"-f"_s && argc == 3)
         return intercept(QFile::decodeName(argv[2]));
 
-    QTextStream(stderr) << "Usage: hcvl -v\n"
-                           "       hcvl -f <filename>\n"
-                           "       hcvl --mock [appimage|legacy|package|vm|hardware]\n";
+    QTextStream(stderr) << i18n("Usage: hcvl -v\n       hcvl -f <filename>\n       hcvl --mock [appimage|legacy|package|vm|hardware]") << '\n';
     return 1;
 }
