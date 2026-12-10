@@ -1,0 +1,184 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hcvl-framework package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: hcvl-framework\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/hcvl-framework/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/policybackend.cpp:328
+msgid " GB"
+msgstr ""
+
+#: src/policybackend.cpp:330
+msgid " MB"
+msgstr ""
+
+#: src/policybackend.cpp:174
+msgid "(c) %1 Some Rights Reserved. Made by %2"
+msgstr ""
+
+#: src/policybackend.cpp:326 src/policybackend.cpp:327
+msgid "4"
+msgstr ""
+
+#: src/policybackend.cpp:328
+msgid "4 GB"
+msgstr ""
+
+#: src/policybackend.cpp:330
+msgid "512 MB"
+msgstr ""
+
+#: src/policybackend.cpp:325
+msgid "AVX2 Support"
+msgstr ""
+
+#: src/policybackend.cpp:324
+msgid "CPU"
+msgstr ""
+
+#: src/policybackend.cpp:264
+msgid "Error: File not found: %1"
+msgstr ""
+
+#: src/policybackend.cpp:297
+msgid "Execution requires confirmation in a terminal."
+msgstr ""
+
+#: src/policybackend.cpp:173
+msgid "For details, see the documentation:"
+msgstr ""
+
+#: src/policybackend.cpp:329
+msgid "GPU"
+msgstr ""
+
+#: src/policybackend.cpp:329
+msgid "Mesa or NVIDIA (OKM)"
+msgstr ""
+
+#: src/policybackend.cpp:348
+msgid "Mock dialogs: appimage, legacy, package, vm, hardware"
+msgstr ""
+
+#: src/policybackend.cpp:170
+msgid "Nitrux focuses on user-centric, rootless software management."
+msgstr ""
+
+#: src/policybackend.cpp:363
+msgid ""
+"Nitrux is running in a Virtual Machine; performance and experience will be severely limited.\n"
+"\n"
+"Dismiss this notification to view the virtualization policy."
+msgstr ""
+
+#: src/policybackend.cpp:325
+msgid "No"
+msgstr ""
+
+#: src/policybackend.cpp:326
+msgid "Physical Cores"
+msgstr ""
+
+#: src/policybackend.cpp:328
+msgid "RAM"
+msgstr ""
+
+#: src/policybackend.cpp:281
+msgid "Restricted Format"
+msgstr ""
+
+#: src/policybackend.cpp:300
+msgid "Run in a sandbox with a temporary home and no network access? [y/N] "
+msgstr ""
+
+#: src/policybackend.cpp:288
+msgid "Select a regular AppImage file and run it as a desktop user."
+msgstr ""
+
+#: src/policybackend.cpp:391
+msgid "System Specs Warning"
+msgstr ""
+
+#: src/policybackend.cpp:252
+msgid "The AppImage could not start or exited with an error in the sandbox."
+msgstr ""
+
+#: src/policybackend.cpp:392
+msgid ""
+"This system does not meet the recommended specifications.\n"
+"\n"
+"Dismiss to view details."
+msgstr ""
+
+#: src/policybackend.cpp:327
+msgid "Threads"
+msgstr ""
+
+#: src/policybackend.cpp:362 src/policybackend.cpp:390
+msgid "Understood"
+msgstr ""
+
+#: src/policybackend.cpp:330
+msgid "Unknown"
+msgstr ""
+
+#: src/policybackend.cpp:295
+msgid "Unmanaged AppImage: %1"
+msgstr ""
+
+#: src/policybackend.cpp:169
+msgid "Usage of $CMD is not supported on the host system."
+msgstr ""
+
+#: src/policybackend.cpp:282
+msgid "Usage of %1 is not supported on the host system."
+msgstr ""
+
+#: src/policybackend.cpp:263
+msgid "Usage: hcvl -f <filename>"
+msgstr ""
+
+#: src/main.cpp:34
+msgid ""
+"Usage: hcvl -v\n"
+"       hcvl -f <filename>\n"
+"       hcvl --mock [appimage|legacy|package|vm|hardware]"
+msgstr ""
+
+#: src/policybackend.cpp:171
+msgid ""
+"Use AppBoxes, Flatpak, or Distrobox for tasks requiring a package manager, "
+"such as compiling or workflow transition."
+msgstr ""
+
+#: src/policybackend.cpp:172
+msgid "Use AppBoxes, Flatpak, or Distrobox."
+msgstr ""
+
+#: src/policybackend.cpp:362
+msgid "VM Detected"
+msgstr ""
+
+#: src/policybackend.cpp:330
+msgid "VRAM"
+msgstr ""
+
+#: src/policybackend.cpp:325
+msgid "Yes"
+msgstr ""
+
+#: src/policybackend.cpp:324
+msgid "x86_64 with AVX2"
+msgstr ""

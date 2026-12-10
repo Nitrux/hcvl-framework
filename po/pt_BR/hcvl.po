@@ -1,0 +1,361 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hcvl-framework package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: hcvl-framework\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/hcvl-framework/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: TolkTolk\n"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["64a214401e79365952c12c81a68900a8e36de37e9b4d4e6699e4dc2e7c804c4e",
+# "contextual:d2db47507c95d63ab118103e65cac494dc9caa8ec0abc2578d32c4c04d9a2999"]]
+#: src/policybackend.cpp:328
+msgid " GB"
+msgstr "4 GB"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1d09f6fa23235881514da0e5f8f789767e6b28e721fa8b6a30ae7f19aa3ea6e7",
+# "contextual:9510fecbdc6b02c39ecc4b3a1881c3d64653bc22d8ce366e0ea18b0a3238f064"]]
+#: src/policybackend.cpp:330
+msgid " MB"
+msgstr "MB"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["553584090e7c27f5c4e46b5b3da0ce8b75001c79aade200788cdd3a60f15c90e",
+# "contextual:3c76681f4c8020cf709e3a86e2be7e4176df025c60b07d334eb371d62564b9d3"]]
+#: src/policybackend.cpp:174
+msgid "(c) %1 Some Rights Reserved. Made by %2"
+msgstr "(c) %1 Alguns direitos reservados. Criado por %2"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+# "contextual:c83481106f598831ea825aeb0769003b61843c77434b180b2ae1fa7407b56da6"]]
+#: src/policybackend.cpp:326 src/policybackend.cpp:327
+msgid "4"
+msgstr "4"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["64a214401e79365952c12c81a68900a8e36de37e9b4d4e6699e4dc2e7c804c4e",
+# "contextual:d2db47507c95d63ab118103e65cac494dc9caa8ec0abc2578d32c4c04d9a2999"]]
+#: src/policybackend.cpp:328
+msgid "4 GB"
+msgstr "4 GB"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0af3f98f916241847dcde238f3b66b961043f6406fc1e38b88f51afd34c34707",
+# "contextual:9510fecbdc6b02c39ecc4b3a1881c3d64653bc22d8ce366e0ea18b0a3238f064"]]
+#: src/policybackend.cpp:330
+msgid "512 MB"
+msgstr "512 MB"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["72639e526635ab2e51a25381156ac19ef0ac66a864a0f2de9e9c9f948808edc9",
+# "contextual:a91ae7e0ee39de98b23273a424c3fceaf2e962fe278b6f33997c61c52c600254"]]
+#: src/policybackend.cpp:325
+msgid "AVX2 Support"
+msgstr "Suporte a AVX2"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["db9a4c7d4c195ebf80068dd04120accce1cbfbef342bb43a53cbd651eb96e37b",
+# "contextual:89713c00e5e1f1678656e8e5e9a957a987ca4e730eaaff6dcecc2c68b2b3bc1e"]]
+#: src/policybackend.cpp:324
+msgid "CPU"
+msgstr "CPU"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3dd80dca37ff8979417d4e93a418d274845c04f7707c442f8c7bbe1eced22317",
+# "contextual:4943964a5bb50173d3bc97eaabeb53b9140c7f7b34dbf14da285fefb1a7d8875"]]
+#: src/policybackend.cpp:264
+msgid "Error: File not found: %1"
+msgstr "Erro: Arquivo não encontrado: %1"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ec9e2c5e1c34378c1169d7e42432a4cba72180501dba34e971552be4c02e2f06",
+# "contextual:df064ab3bb9a0aafa4fc77955077201020f03b958a971cfbb8856e16db104e9f"]]
+#: src/policybackend.cpp:297
+msgid "Execution requires confirmation in a terminal."
+msgstr "A execução requer confirmação em um terminal."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cfa0ece186f8425a4d748e747cf14df63fa5b63b9abb76755b00271e7ed2979c",
+# "contextual:42cc3a6c7b3c1007b2b3aa0b32fa3d77923d8ac7a78432c0ab06713dd8de8370"]]
+#: src/policybackend.cpp:173
+msgid "For details, see the documentation:"
+msgstr "Para mais detalhes, consulte a documentação."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ea49523d744c40bc900b4462c43132d1c8a8de5216fa8436cc0e8b3e89dddbe3",
+# "contextual:f47373e4866162f879f53bdd26b776321de8bb8d2acfd10f6b97e44c0ad81977"]]
+#: src/policybackend.cpp:329
+msgid "GPU"
+msgstr "GPU"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a955c2f4c59dc407dcb5b219f04f73e72c9f02f5a92da54a705ccd824add75e7",
+# "contextual:f47373e4866162f879f53bdd26b776321de8bb8d2acfd10f6b97e44c0ad81977"]]
+#: src/policybackend.cpp:329
+msgid "Mesa or NVIDIA (OKM)"
+msgstr "Mesa ou NVIDIA (OKM)"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a3f2fa83827208331933b7bb6e18f6c8f64597af478162d31f935c8b3b543108",
+# "contextual:8c158d9e237dcb89f7774fef0efa95a228b355af2c35a212ac9bd8762609a305"]]
+#: src/policybackend.cpp:348
+msgid "Mock dialogs: appimage, legacy, package, vm, hardware"
+msgstr "Diálogos simulados: appimage, legado, pacote, vm, hardware"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b093ca21c0009f2b79294b9fad4772fbb3cbd2535a644a78c700d9ca4a0b9d56",
+# "contextual:98e9dbf070882a1f072d3e711825c4681b72b3d8c3c236bb3a9711f475047408"]]
+#: src/policybackend.cpp:170
+msgid "Nitrux focuses on user-centric, rootless software management."
+msgstr ""
+"Nitrux se concentra em um gerenciamento de software centrado no usuário e "
+"sem necessidade de acesso root."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["982f32f6aeedd7ea58c0c7721146eb02884efb11fc4472ed1c8dc9a7bb21dc06",
+# "contextual:006af057f2728994cda58145cb54294fac02a84b81dca82743ab166cafcfc1bc"]]
+#: src/policybackend.cpp:363
+msgid ""
+"Nitrux is running in a Virtual Machine; performance and experience will be severely limited.\n"
+"\n"
+"Dismiss this notification to view the virtualization policy."
+msgstr ""
+"Nitrux está sendo executado em uma Máquina Virtual; o desempenho e a experiência do usuário serão severamente limitados. \n"
+"\n"
+"Desfaça essa notificação para visualizar a política de virtualização."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9bc947e58b62b2fef2954dc2813f3bfe458455fea1bb40b2d7a33e010dfe9ab6",
+# "contextual:a91ae7e0ee39de98b23273a424c3fceaf2e962fe278b6f33997c61c52c600254"]]
+#: src/policybackend.cpp:325
+msgid "No"
+msgstr "Não"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4dfde7cefa1e25a37f9c564eae73e5c6988f77d2366069599864252a2887c524",
+# "contextual:c0b823808ae0030a83f06624e746f677dd5e6b6853d01deec558f9ba3edc23e5"]]
+#: src/policybackend.cpp:326
+msgid "Physical Cores"
+msgstr "Núcleos Físicos"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["bf4b0c03c646add9b518fc4f658deba189e5bc4918607186e4570472bf6cb19f",
+# "contextual:d2db47507c95d63ab118103e65cac494dc9caa8ec0abc2578d32c4c04d9a2999"]]
+#: src/policybackend.cpp:328
+msgid "RAM"
+msgstr "RAM"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c208532470e27d5910ff0019d5cdf94e70a8a9131126efbce0140c757b37c3e5",
+# "contextual:e56fe36c42c331abea0aa4717ce86e975d6565a310d292a47c76236054c01f1f"]]
+#: src/policybackend.cpp:281
+msgid "Restricted Format"
+msgstr "Formato Restrito"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["20ea60041d5d49acf55e13020c9d8b32261003a54e39307da985a817ae433361",
+# "contextual:8c66abb907d960104eeb15a4b1994e609746564db9bccf78b3a0ac22e2c08f5d"]]
+#: src/policybackend.cpp:300
+msgid "Run in a sandbox with a temporary home and no network access? [y/N] "
+msgstr ""
+"Executar em uma caixa de areia com um local temporário e sem acesso à rede? "
+"[y/N]"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e07153828f5c7e5e5cb001b1bf397e4bd6b801be0f20e0f2f867f0f68b5057e9",
+# "contextual:e3500b56feda0306a803188078deeb4f4bd8670a0c5cbfd556dea90eebb1c038"]]
+#: src/policybackend.cpp:288
+msgid "Select a regular AppImage file and run it as a desktop user."
+msgstr ""
+"Escolha um arquivo AppImage normal e execute-o como usuário de área de "
+"trabalho."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["08238cefd5737553baa26b039e1f6ae121b4d43a101b1852848e953926df3f5e",
+# "contextual:5765746e347bf94453a831a9138e41d27e10ad6cb930a247a7038f4fc53cb000"]]
+#: src/policybackend.cpp:391
+msgid "System Specs Warning"
+msgstr "Aviso sobre Especificações do Sistema"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["37ed954e5f3d60f9b44a16e8a46dbd9a7f12637e47c48c146202735497401736",
+# "contextual:fa88e7b86f0d43b6be2abbea9ba053714210ab43a59f4a6bbf294f579228816a"]]
+#: src/policybackend.cpp:252
+msgid "The AppImage could not start or exited with an error in the sandbox."
+msgstr ""
+"O AppImage não conseguiu iniciar ou terminou com um erro na área de "
+"contenção."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4c79c61850fd972359cc02d17584d07079d385f73621039e5f277ff2cd40fb31",
+# "contextual:234f845d83470944042fb5fd118212d51a452840701bc6b0caf61906a3b11d0c"]]
+#: src/policybackend.cpp:392
+msgid ""
+"This system does not meet the recommended specifications.\n"
+"\n"
+"Dismiss to view details."
+msgstr ""
+"Este sistema não atende às especificações recomendadas.\n"
+"\n"
+"Desligue para ver mais detalhes."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3e42e385075b9b569620eb6d652cff77b19eab567ee2927d6e1bf901f51d8246",
+# "contextual:c83481106f598831ea825aeb0769003b61843c77434b180b2ae1fa7407b56da6"]]
+#: src/policybackend.cpp:327
+msgid "Threads"
+msgstr "Threads"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3f3f7d88e05abb17c227ffa924825064bd2eee1c0fd8412f9db91ab90617737c",
+# "contextual:08ed503c3f79e78756a482ef01edef10c4eaa1ed7f3a1854122cbf533c47c523"]]
+#: src/policybackend.cpp:362 src/policybackend.cpp:390
+msgid "Understood"
+msgstr "Entendido"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f08f3414e973f2a6d9ea825f8e592f5b5c97175369010c2d419abbf5e44d2e59",
+# "contextual:9510fecbdc6b02c39ecc4b3a1881c3d64653bc22d8ce366e0ea18b0a3238f064"]]
+#: src/policybackend.cpp:330
+msgid "Unknown"
+msgstr "Desconhecido"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f2b8244a0ad3c7e42c5f4dd425f25da4f746e6241c8b7e6950c7234fa59a5d7d",
+# "contextual:b450e02fa4fd3190db2f0d4c861812a0d75bebfc974785508133e494e87c50d6"]]
+#: src/policybackend.cpp:295
+msgid "Unmanaged AppImage: %1"
+msgstr "AppImage não gerenciada: %1"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["24d5a0d7d57502dc5717c150d81fbb982146480ed7aebac0a891782ed329a978",
+# "contextual:959f3f36be490e4e4c731061a2426be4c976b22be373eb497d46321fdb9dea5e"]]
+#: src/policybackend.cpp:169
+msgid "Usage of $CMD is not supported on the host system."
+msgstr "O uso de $CMD não é suportado no sistema host."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["999f32afc14d65a88ff20fe721e52949f6d702a15bb9b588ef39c2f51c41aaf0",
+# "contextual:e1029f0e8a70835caa75b6604f6a180761e410ea58707cb0f87d9b1a48538dd2"]]
+#: src/policybackend.cpp:282
+msgid "Usage of %1 is not supported on the host system."
+msgstr "O uso de %1 não é suportado no sistema host."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["74f8dfb81a9c6420cff354bdf37083f0ccf434b24e32d024150744440e87dab8",
+# "contextual:5576d93df50b3921d2f51f98a7c932e5f1a7764188f0ca143c7575965fef53d0"]]
+#: src/policybackend.cpp:263
+msgid "Usage: hcvl -f <filename>"
+msgstr "Uso: hcvl -f <filename>"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["21eff83c5f1f42a75295ea9b1d104b14c67d8342addcf8daebf8dba37e3b5edc",
+# "contextual:8f26630c22765a4f844443cdfe73dc35eac6cf23c164c528b63d2040fc20ac83"]]
+#: src/main.cpp:34
+msgid ""
+"Usage: hcvl -v\n"
+"       hcvl -f <filename>\n"
+"       hcvl --mock [appimage|legacy|package|vm|hardware]"
+msgstr ""
+"Uso: hcvl -v\n"
+"       hcvl -f <filename>\n"
+"       hcvl --mock [appimage]|legado|pacote|hardware|hardware"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3b28d071b417765d01dbf92ded29e118b15830732cd6c2f40d0ac261b2fd370b",
+# "contextual:94fad16a05cd480e879f50690637d5d60bfbcf136f6a3d31068fd1b2626e507f"]]
+#: src/policybackend.cpp:171
+msgid ""
+"Use AppBoxes, Flatpak, or Distrobox for tasks requiring a package manager, "
+"such as compiling or workflow transition."
+msgstr ""
+"Use AppBoxes, Flatpak ou Distrobox para tarefas que requerem um gerenciador "
+"de pacotes, como compilação ou transição de fluxo de trabalho."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6aa8145198d41d4655dcb6d1066978a81685b5fefa3fdf76282a94c7709f50fd",
+# "contextual:1921c2bc3df6fba2b3d7eba20ee7c63d019068522bd31ac737241762d308b5d8"]]
+#: src/policybackend.cpp:172
+msgid "Use AppBoxes, Flatpak, or Distrobox."
+msgstr "Use AppBoxes, Flatpak ou Distrobox."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["26a013b6996c66c0c44b306a89cade51f59c4037352546756185f69a9c72f876",
+# "contextual:8805cdfa727f6ea8db8e595e1cdfdd9ff9e6ee15473796403c94d4ba9964a6d5"]]
+#: src/policybackend.cpp:362
+msgid "VM Detected"
+msgstr "VM Detectada"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["de956947095b0d2d6b37423c6783a06048aae630100ef9de7c35d353722cd08f",
+# "contextual:9510fecbdc6b02c39ecc4b3a1881c3d64653bc22d8ce366e0ea18b0a3238f064"]]
+#: src/policybackend.cpp:330
+msgid "VRAM"
+msgstr "VRAM"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9313455e45aa22430a92fddbb70f21312d3c944ab590dfb1da845c1a96b664fe",
+# "contextual:a91ae7e0ee39de98b23273a424c3fceaf2e962fe278b6f33997c61c52c600254"]]
+#: src/policybackend.cpp:325
+msgid "Yes"
+msgstr "Sim"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["355627b8be7b5151a4cf4078974121ae7743efd1bd6bb0c66f3732f12c9035b3",
+# "contextual:89713c00e5e1f1678656e8e5e9a957a987ca4e730eaaff6dcecc2c68b2b3bc1e"]]
+#: src/policybackend.cpp:324
+msgid "x86_64 with AVX2"
+msgstr "x86_64 com AVX2"
