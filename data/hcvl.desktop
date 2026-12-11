@@ -6,4 +6,4 @@ Exec=/usr/bin/hcvl -f %f
 Icon=system-help
 Terminal=false
 NoDisplay=true
-MimeType=application/vnd.debian.binary-package;application/x-debian-package;application/x-rpm;application/x-iso9660-appimage;application/vnd.appimage;
+MimeType=application/vnd.debian.binary-package;application/x-debian-package;application/x-rpm;application/x-iso9660-appimage;application/vnd.appimage;application/vnd.flatpak.ref;application/vnd.flatpak.repo;application/vnd.flatpak;application/vnd.snap;application/vnd.microsoft.portable-executable;application/x-ms-dos-executable;application/x-msdownload;application/x-msi;application/vnd.android.package-archive;

@@ -6,6 +6,14 @@
         <file>qml/DetailsCard.qml</file>
         <file>qml/views/HardwareDialog.qml</file>
         <file>qml/views/LegacyPackageDialog.qml</file>
+        <file>qml/views/FlatpakReferenceDialog.qml</file>
+        <file>qml/views/FlatpakRepositoryDialog.qml</file>
+        <file>qml/views/FlatpakBundleDialog.qml</file>
+        <file>qml/views/SnapPackageDialog.qml</file>
+        <file>qml/views/WindowsPackageDialog.qml</file>
+        <file>qml/views/ApkPackageDialog.qml</file>
+        <file>qml/views/ArchPackageDialog.qml</file>
+        <file>qml/views/ExecutableInstallerDialog.qml</file>
         <file>qml/views/PackageManagerDialog.qml</file>
         <file>qml/PolicyCard.qml</file>
         <file>qml/PolicyDialog.qml</file>

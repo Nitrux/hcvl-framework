@@ -1,6 +1,45 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="zh_CN" sourcelanguage="en">
     <context>
+        <name>ApkPackageDialog</name>
+        <message>
+            <source>APK Package</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["331e82342dd8e0be699b5f9428ee2a86c5083186dd6b80bcf14bb9a92b4d65e1", "contextual:13bf8fd8f3c7837dae398a1938910e75023741daaf538688755ef3a7b4b75425"]]</translatorcomment>
+            <translation>APK包</translation>
+        </message>
+        <message>
+            <source>Android and Alpine Linux both use the APK extension for different package formats.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["d6eea149fd3ba6486a0677ba7f353078900e7cb025359c21743139774827cc6d", "contextual:b329a2caea6960dd764cc33272d6d171a82ce4302c24855c68ef5e8d201aba77"]]</translatorcomment>
+            <translation>Android和Alpine Linux都使用APK扩展名来表示不同的包格式。</translation>
+        </message>
+        <message>
+            <source>Identify the Package</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["dcae5ccee621e06e3528b75490a218ae7edf72dfe0b46975a50b0d0fdbb65704", "contextual:bf4d2c5df8e31440046420b22224b031ba16e2ef038280422e84f0573f54588b"]]</translatorcomment>
+            <translation>识别软件包</translation>
+        </message>
+        <message>
+            <source>Android packages need an Android environment; Alpine packages need a compatible Alpine container.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["03825a05540b961041a46f648a6b8cdfb95ad718173465a672be89ae2de69c36", "contextual:3aaecce7b172b6e4c2ef7554abcc8438282fcadf3710fef74fa8481ff2ae6b85"]]</translatorcomment>
+            <translation>Android包需要Android环境；Alpine包需要兼容的Alpine容器。</translation>
+        </message>
+        <message>
+            <source>Installation</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["e8f88f51ccb085ea870b413bf5c4a6425690a42450cfc462ed8450a165dcc57e", "contextual:6cdb9f8b72c5c00f67ef88bd3793101e0a30d568557ea719ede1d955048b9114"]]</translatorcomment>
+            <translation>安装</translation>
+        </message>
+        <message>
+            <source>Use the installation tools of the corresponding Android or Alpine environment. Split Android packages require an installer that supports those bundles.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["d22e0da590a5c3c2f4e7c232def76dee38bc0ac6550dd963f9019082811d1495", "contextual:970d0cfa30168538593d14e6a01155b0cbd94c9b1a7d8f5e3e78affdad86e2b1"]]</translatorcomment>
+            <translation>使用相应Android或Alpine环境的安装工具。分割的Android包需要支持这些包的安装程序。</translation>
+        </message>
+    </context>
+    <context>
         <name>AppImageDialog</name>
         <message>
             <source>Unmanaged AppImage</source>
@@ -58,6 +97,51 @@ TolkTolk records: [["1f529e11bf61d1aa3c56b7edc7dab1c815adf442ddaa81bf19b10a7d541
         </message>
     </context>
     <context>
+        <name>ArchPackageDialog</name>
+        <message>
+            <source>Arch Linux Package</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["c22a2ee1fa71a8fc3ea94d22f087b7b5ffea495259c290a9dee3c9a746037795", "contextual:01b3169f3fd4fa261ac758f6a2464eafc94c109360402ebf078c3fd5d139acae"]]</translatorcomment>
+            <translation>Arch Linux软件包</translation>
+        </message>
+        <message>
+            <source>This distribution package targets Arch Linux rather than the Nitrux host.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["766266dd17ddd4a5b731e80d16364cb178c6e124e3797a6804095d947fca421b", "contextual:f4b6d4bfe308f18ff1328bf800fde9e394f644577a558ed8cc7bab61ca29af19"]]</translatorcomment>
+            <translation>此发行版软件包是针对Arch Linux设计的，而非Nitrux主机。</translation>
+        </message>
+        <message>
+            <source>Open AppFinder</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["a2e8e6e6dc362c5da39e0bc025ce3c2717384aa971dc32d156d768b48a5e72dd", "contextual:cafe12f53a818729a2a4f8e0039b91527019af9a73000b2bf26730be1bb84988"]]</translatorcomment>
+            <translation>打开AppFinder</translation>
+        </message>
+        <message>
+            <source>Use a Compatible Container</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["5eecf3a593dde655093b72b013577a8763e8791d4655878cd09cce17a4dbfa50", "contextual:0c2b220abb89266dd69f75c9cebad439c0e5703e48232c147fa5ef5ad12c38d1"]]</translatorcomment>
+            <translation>使用兼容的容器</translation>
+        </message>
+        <message>
+            <source>Install this package using the package manager in a compatible Arch Linux container.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["e73a9b90587b1dc8c2829f24d6711fdd385a8d416c1c02d7045251a44fc90ad3", "contextual:d0559b54d562bb34b00c2f589837e988b4aac655063be2774f039e2857827d83"]]</translatorcomment>
+            <translation>使用兼容的Arch Linux容器中的包管理器来安装此软件包。</translation>
+        </message>
+        <message>
+            <source>Installation</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["e8f88f51ccb085ea870b413bf5c4a6425690a42450cfc462ed8450a165dcc57e", "contextual:fdb427f9e94548f7a6de62626aa580b8422cb42c1beddc17d90d384903b3b382"]]</translatorcomment>
+            <translation>安装</translation>
+        </message>
+        <message>
+            <source>AppFinder manages Distrobox containers but does not yet install local packages into them.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["a4f989c9007528fc9a08d7b9f4b28ee7f544dc687a794aefc365613d7caff171", "contextual:ab08a60f3656cdc1cee4b3c66adf71ad7b3401fff7a13b2b2a186fadfd8bfe51"]]</translatorcomment>
+            <translation>AppFinder负责管理Distrobox容器，但尚未将本地软件包安装到这些容器中。</translation>
+        </message>
+    </context>
+    <context>
         <name>DetailsCard</name>
         <message>
             <source>Policy Details</source>
@@ -82,6 +166,180 @@ TolkTolk records: [["448d5d3878d04127988f991a3950f39df6f68c97b8fa74d6e0b98062ac5
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["2687ccdbb1d2288a8c7867ab8a17e3a70eade5d774aafd0d7eb7b12cbf8165cd", "contextual:0e66ea5902b2c0012b0b96b55a3f1e77c0898b4299e84e48d823606a1bac3104"]]</translatorcomment>
             <translation>文档</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExecutableInstallerDialog</name>
+        <message>
+            <source>Executable Installer</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["02d0367f7157c58fb8d87c08cf73fb32a461430a62da5eef2bb2f51a328a499c", "contextual:673ccb7419143b6be8f6807d25f3dd012c7494d9a20660c8b8c924e31fd46c17"]]</translatorcomment>
+            <translation>可执行安装程序</translation>
+        </message>
+        <message>
+            <source>The filename may identify an installer, but does not establish its contents or requirements.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["f293b9dbc7ab74ee7179c4cc25630df514c080d679de2535f7f50cd377d60942", "contextual:0f537c782f17f4b082a1d434740b17055994fc68b4e10b96f6d4ddc585351c25"]]</translatorcomment>
+            <translation>文件名可能表示一个安装程序，但并不能说明其内容或所需条件。</translation>
+        </message>
+        <message>
+            <source>Review Installer Requirements</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["646ee26d4c3fad4fe6fd860321aaf9fac221a4f1c2b016032a6f1aa6820fc9db", "contextual:6bebb438f4581a845966a55d37ae7576db916f472b53429e72d5705452be34e5"]]</translatorcomment>
+            <translation>查看安装程序要求</translation>
+        </message>
+        <message>
+            <source>Check the publisher instructions and the required distribution before choosing an environment.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["d7c335f1614ac56ab9a6bd90f042dd706078d05040f2aaf4fd7e4bc7d764bb10", "contextual:ab5e6c592abbdb92d699a59dae3575f9ffe221f8d612c736185ed7565ef4c615"]]</translatorcomment>
+            <translation>在选择环境之前，请先查阅发行商的说明并确认所需的发行版。</translation>
+        </message>
+        <message>
+            <source>Execution</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["d4fcad9ab0a892d425a5fa512801bd9a06807da9f8b4351ce73e9133f28c4c8c", "contextual:a85189a7a226dd63e5d16c2de0aa6859574682bdd3200dd7785917fe89b464e9"]]</translatorcomment>
+            <translation>无法执行此文件。请仅在兼容的环境中按照发布者的说明操作；文件名并不能说明其与Nitrux的兼容性。</translation>
+        </message>
+        <message>
+            <source>HCVL does not execute this file. Follow the publisher instructions only in a compatible environment; the filename does not establish compatibility with Nitrux.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["585fd5508338388c788aab0fcc6c71db325e99a1fef1272770246f097fa832f3", "contextual:a85189a7a226dd63e5d16c2de0aa6859574682bdd3200dd7785917fe89b464e9"]]</translatorcomment>
+            <translation>HCVL无法执行此文件。请仅在兼容的环境中按照发行商的说明操作；该文件名并不能证明其与Nitrux的兼容性。</translation>
+        </message>
+    </context>
+    <context>
+        <name>FlatpakBundleDialog</name>
+        <message>
+            <source>Flatpak Bundle</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["b461da800d1a02fce6ae0b03193e133cf91e210a08f23dc435c717bfa3e6f639", "contextual:624fac6094d756cf6727ce1875c13ec984bb4a38d6473dc54522c9c3b16cf16d"]]</translatorcomment>
+            <translation>Flatpak包</translation>
+        </message>
+        <message>
+            <source>This file contains a standalone Flatpak bundle.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["6b6f6dd12d05d9efd12b5638f447dcb1915cad217cb4d82d10023718b0cb9bf3", "contextual:67e467e3a1a57a65e30a76be750fd0b61295d82e0a1b12617aef357fdbc89bb2"]]</translatorcomment>
+            <translation>该文件包含一个独立的Flatpak包。</translation>
+        </message>
+        <message>
+            <source>Open AppFinder</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["a2e8e6e6dc362c5da39e0bc025ce3c2717384aa971dc32d156d768b48a5e72dd", "contextual:adf77698347abdd21ca3c3daae55386f5a67cd206d04b3a9076f9042fd5d296b"]]</translatorcomment>
+            <translation>打开AppFinder</translation>
+        </message>
+        <message>
+            <source>Standalone Bundle</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["ddb7ed477aa722153130ab07bcfd10a079e675ae6b8fc2342806fdf6f36200eb", "contextual:927f64cd4a39f75c3fe14abfb8b777ab7baf2aee2e5bcbf6cbd6166cc4820f3b"]]</translatorcomment>
+            <translation>独立包</translation>
+        </message>
+        <message>
+            <source>AppFinder does not currently install standalone Flatpak bundles.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["4fefc161e63761eedf36bac1bf60a2cf5f67dbb5ebdc080ea61dc60fdf00eacc", "contextual:18b5f7156e89262a5888d20e3f84ced73ea929e9e284630ec05bbe3deb697d45"]]</translatorcomment>
+            <translation>AppFinder目前不支持安装独立的Flatpak包。</translation>
+        </message>
+        <message>
+            <source>Alternative</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["12ec21fda3c245e196c5557d5cdf305901d63d5c23e9191fa6ce7d41a2106702", "contextual:bb5d6ccc18c4ccfee51784913ff18a38b2ab01349c090bf686ad35ce1f68c072"]]</translatorcomment>
+            <translation>替代方案</translation>
+        </message>
+        <message>
+            <source>Use a Flatpak application reference or find the application in AppFinder.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["8e0b8829c2dfa0ac49fb5d0e0a418cc2a8a8463092c66e686d44876915879a93", "contextual:98d0df3fa88a20a27ac45217fc3262062b8a506d99f550c72356f771ff85c9e2"]]</translatorcomment>
+            <translation>使用 Flatpak 应用程序引用或在 AppFinder 中查找该应用程序。</translation>
+        </message>
+    </context>
+    <context>
+        <name>FlatpakReferenceDialog</name>
+        <message>
+            <source>Flatpak Application Reference</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["219e931de5b928fb01bed8b48e5d49cecf55acf596ad77b15e41f53a72f0f26e", "contextual:903673c2b5b2a105dac0a23ec7aa44c597fd267e3351e530a127d0d6ce8668ff"]]</translatorcomment>
+            <translation>Flatpak应用程序参考</translation>
+        </message>
+        <message>
+            <source>This file identifies an application and its Flatpak repository.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["47d9b5b925e01fee14f74d0fc841d73c452c5e67f0a9641d52c78a325b407100", "contextual:c2c7a7471ca185c2a433f47bb8a9a5c15f4bfb6d4c64a0759b3e1af13af0a20b"]]</translatorcomment>
+            <translation>该文件用于标识一个应用程序及其Flatpak存储库。</translation>
+        </message>
+        <message>
+            <source>Open AppFinder</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["a2e8e6e6dc362c5da39e0bc025ce3c2717384aa971dc32d156d768b48a5e72dd", "contextual:9b1e01afeaaf5af2e11ee355af06b3717ea4ffbc38a97745dab5f75c4752bd95"]]</translatorcomment>
+            <translation>打开AppFinder</translation>
+        </message>
+        <message>
+            <source>Review the Application</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["21c0bd1c7c1f5447b7b2bfa98df301b0d3fabc1302e8f1c5850ab5be95b9158a", "contextual:ef20e9936b3d4c82abbb1a6b7370a354b41592454727147c513b7e8299f1702b"]]</translatorcomment>
+            <translation>查看应用程序</translation>
+        </message>
+        <message>
+            <source>AppFinder can review this reference and install the application for the current user.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["24e34f5a4a3a11e146c65cf8a8a0f8823abded6e9d2ed26cb86cc4690dc141b9", "contextual:b3a6ecd369508c71de382f9139b2270aaab6d65d7ab14d8ff925825c44872f57"]]</translatorcomment>
+            <translation>AppFinder可以查看此参考资料，并为当前用户安装该应用程序。</translation>
+        </message>
+        <message>
+            <source>Repository</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["89b2ecbe1f09ad70cd5eb8a6ec2e00f0db2037ac8f1f1371e5953177d2237498", "contextual:54532e6853431e663c216c68ad356d843b9ae3f99703b810e28011393eb5f226"]]</translatorcomment>
+            <translation>仓库</translation>
+        </message>
+        <message>
+            <source>Review the source before confirming installation.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["439f82e4550ed635e072cc263e81ad6ce33f4eecad314eaae8c19bb98c383f7d", "contextual:54532e6853431e663c216c68ad356d843b9ae3f99703b810e28011393eb5f226"]]</translatorcomment>
+            <translation>在确认安装之前，请先查看源代码。</translation>
+        </message>
+    </context>
+    <context>
+        <name>FlatpakRepositoryDialog</name>
+        <message>
+            <source>Flatpak Repository</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["2ab87bd0f0443fd5ead543c9dc97f0dca749cacc2e862877438e197c48b12e5d", "contextual:20c82410b81a900ea7a4a720552bd5b43aa590d0fe2600456dd5d233907ae2d3"]]</translatorcomment>
+            <translation>Flatpak资源库</translation>
+        </message>
+        <message>
+            <source>This file adds a software source rather than installing an application.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["5f67fae69e592595ead43144486a1c6d9fd7bfc08ad915d4c7e295a3c3a92361", "contextual:813f24234cfe50c19d99854e856648164426d9ead7300de49fa63c782b260d1b"]]</translatorcomment>
+            <translation>此文件用于添加软件源，而非安装应用程序。</translation>
+        </message>
+        <message>
+            <source>Open AppFinder</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["a2e8e6e6dc362c5da39e0bc025ce3c2717384aa971dc32d156d768b48a5e72dd", "contextual:04c78acef669aee0ee498d5800b3580df3e10d2359d61a6d420d22487fa86cfb"]]</translatorcomment>
+            <translation>打开AppFinder</translation>
+        </message>
+        <message>
+            <source>Review the Repository</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["dd7d98fd9f17c466e43a8966b327b9973fa0fa4acd4784f98f248b25a6987d99", "contextual:0e319e93f2b07c8b56f66d70782f893396ed25db371b1ae0218138954501fb57"]]</translatorcomment>
+            <translation>查看仓库</translation>
+        </message>
+        <message>
+            <source>AppFinder can review and add this Flatpak repository for the current user.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["3f422d3c4b96289347045dde9b6e9a8c9dcd6e92b82a3ad82ef76e9b2c849147", "contextual:92887393bdce6de33fc974fd0bdf5807f352298f2715661480808f8807630c7e"]]</translatorcomment>
+            <translation>AppFinder可以审核并为当前用户添加这个Flatpak仓库。</translation>
+        </message>
+        <message>
+            <source>Software Source</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["91b676632427f9bf6e0ac5babb6b9859ee7c3c338d84baaff975a648cb21ad2d", "contextual:193462900c20b4ec8277455c6e69329ff86ceba79581fc4897b4b89833111e58"]]</translatorcomment>
+            <translation>软件来源</translation>
+        </message>
+        <message>
+            <source>Adding a repository makes its applications available for later installation.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["07465663e1dca2238ee58bc8ca9fac776e2d63a6e4d83674a463f3e2daa68abd", "contextual:193462900c20b4ec8277455c6e69329ff86ceba79581fc4897b4b89833111e58"]]</translatorcomment>
+            <translation>添加一个仓库后，其中的应用程序就可以后续安装了。</translation>
         </message>
     </context>
     <context>
@@ -152,7 +410,7 @@ TolkTolk records: [["b981ec7ec7ed1dbb92fe6fba4a703eecddf38a76580c90f4b5086108dc2
         <message>
             <source>Open AppFinder</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a2e8e6e6dc362c5da39e0bc025ce3c2717384aa971dc32d156d768b48a5e72dd", "contextual:797cfaa9c408b6860dd9079183f9687ef4d6cddac037dd01d97670097be36099"]]</translatorcomment>
+TolkTolk records: [["a2e8e6e6dc362c5da39e0bc025ce3c2717384aa971dc32d156d768b48a5e72dd", "contextual:551ebf7470d52aad6018d7d9690ba8fe6a7bc7f6677df17c81eeb4f80b2fc3a9"]]</translatorcomment>
             <translation>打开AppFinder</translation>
         </message>
         <message>
@@ -271,6 +529,45 @@ TolkTolk records: [["3fd47edce45b3603d4192f61dbf3e51162589b0951042a18d244132ac92
         </message>
     </context>
     <context>
+        <name>SnapPackageDialog</name>
+        <message>
+            <source>Snap Package</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["6c9d272b973eec105e36292d54d52d287b1e1131bc0e2f88e678524f25d84402", "contextual:14d21464397f925767c2b0b7828da9ef493d535af1765862481c1957cda9d693"]]</translatorcomment>
+            <translation>快照包</translation>
+        </message>
+        <message>
+            <source>Snap packages require systemd and do not work on Nitrux, which uses OpenRC.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["8b1a55efd3b8c93642aad0ef69a1c3a3cb9b666d28428377eaf808471cc1fa2e", "contextual:e1f537e9fb5c8865d18622a5653a75bb9d59c39a972ff747ba858b9359465a45"]]</translatorcomment>
+            <translation>快照包需要systemd，而在使用OpenRC的Nitrux上无法运行。</translation>
+        </message>
+        <message>
+            <source>systemd Required</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["bc1b5fba1515575bbe40c4824e13eefd550d9dd5b942af98a7c580c252697d47", "contextual:f13b0ae3a789dab2a56edbfc9532520066aee974c29abbce68606cf72aa452e6"]]</translatorcomment>
+            <translation>需要systemd</translation>
+        </message>
+        <message>
+            <source>The systemd dependency is a requirement of Snap packages. Installing the Snap runtime does not resolve this incompatibility.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["55756f0b31f1b1520e95fffeba1013709c37eb911113ad39a5dbb0a7670e3ef8", "contextual:fae47cde962ac4a5c3efcdb6fbe1453ee75552a735a62eb023c2867144d0aa27"]]</translatorcomment>
+            <translation>systemd依赖是Snap包的必备条件。安装Snap运行时无法解决这种不兼容问题。</translation>
+        </message>
+        <message>
+            <source>Alternative</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["12ec21fda3c245e196c5557d5cdf305901d63d5c23e9191fa6ce7d41a2106702", "contextual:56955336670f5653c824a9c8c76d2c24125086ac286fbda58ff47d69b45b362a"]]</translatorcomment>
+            <translation>替代方案</translation>
+        </message>
+        <message>
+            <source>Look for an AppBox or Flatpak version of the application.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["d9810b1578fae72542d5208f2faa0548f6efdccddbcc18dfccba556389e3f1ee", "contextual:cc1d1b1daca4e5f1a6fc8d2825a5fdd66dd085f8d18fc050f768b98aa2a117e0"]]</translatorcomment>
+            <translation>请查找该应用程序的AppBox或Flatpak版本。</translation>
+        </message>
+    </context>
+    <context>
         <name>VirtualMachineDialog</name>
         <message>
             <source>Virtualizing Nitrux</source>
@@ -331,6 +628,45 @@ TolkTolk records: [["d93373f81363e3cc82f2350f4d7412b60da4c9c43597fddf7f84b8398fc
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["7cbb2e2fd2fc103cd5f0e6177100e079aa1aea2306b710156045fae41f173122", "contextual:f30fb43f9a807664633f55e3d4545be8ae3b5ea609a2a576da4b651307f2e314"]]</translatorcomment>
             <translation>关于将Nitrux作为客户机虚拟机运行的错误报告将不再被受理。</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPackageDialog</name>
+        <message>
+            <source>Windows Application</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["e9a5fddaf2db1888ed99f4aa3878a24bdcbb6cab666c2f29132b980fe8a986e3", "contextual:8e43a43993a598694ded58307e795c7576cbf817a78ad1c2dae9f8b071447c2e"]]</translatorcomment>
+            <translation>Windows应用程序</translation>
+        </message>
+        <message>
+            <source>This file targets Windows and cannot run as a native Linux application.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["64869b2eb2f29bae837ff43968b3d608989bf48be429d4541938c254f25e0887", "contextual:2b2cb61886305d6026c07cf7d042298679c9d34ac3807e9c737ee5132dcf4200"]]</translatorcomment>
+            <translation>此文件适用于Windows系统，无法作为原生Linux应用程序运行。</translation>
+        </message>
+        <message>
+            <source>Windows Compatibility</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["8b1e308177b9478c1e674e745bf5b99645cf17f0fc73fb02ec98ff47822224ad", "contextual:60a2afa6631c3f93e1b7fbf60ec268d5030dda02ea80f7dca891937fb415d04c"]]</translatorcomment>
+            <translation>Windows兼容性</translation>
+        </message>
+        <message>
+            <source>A compatible Wine environment may run this application. Compatibility depends on the application.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["51b88416dbf99f44f9b7333f26392095e06470397dc01d3e070a7a25a4e7e54a", "contextual:c35af92172d44ebf525e1b41e819180d097a2e2013c7222fdfc463e826ac57ba"]]</translatorcomment>
+            <translation>一个兼容的Wine环境可能运行此应用程序。兼容性取决于具体的应用程序。</translation>
+        </message>
+        <message>
+            <source>Installation</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["e8f88f51ccb085ea870b413bf5c4a6425690a42450cfc462ed8450a165dcc57e", "contextual:05549b4a4badddfe19bd28b279a27c30345af596da91fc843b096b5d97532302"]]</translatorcomment>
+            <translation>安装</translation>
+        </message>
+        <message>
+            <source>Use a separately configured Windows compatibility environment or a Linux version of the application.</source>
+            <translatorcomment>Machine translated by TolkTolk.
+TolkTolk records: [["fb64ac0e73916701196dfad46f79bb487f89999ba7984457394d1e8197939a36", "contextual:9f69ad1672eefed5bc8e0d13a8340e4c083a6f996b8833e63dc473bdc4ee1776"]]</translatorcomment>
+            <translation>使用单独配置的Windows兼容环境或该应用程序的Linux版本。</translation>
         </message>
     </context>
 </TS>

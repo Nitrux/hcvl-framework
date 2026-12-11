@@ -270,16 +270,61 @@ int intercept(const QString &path)
         || mime == u"application/x-debian-package"_s || mime == u"application/x-rpm"_s;
     const bool appImage = mime == u"application/x-iso9660-appimage"_s || mime == u"application/vnd.appimage"_s;
     const bool gui = geteuid() != 0 && graphical();
-    if (package || (!appImage && (path.endsWith(u".deb"_s) || path.endsWith(u".rpm"_s)))) {
-        logEvent(u"hcvl-file-interceptor.log"_s, u"BLOCKED: LEGACY_PKG FILE: "_s + name);
+    const QString lowerName = name.toLower();
+    QString packageView;
+    if (package || lowerName.endsWith(u".deb"_s) || lowerName.endsWith(u".rpm"_s))
+        packageView = u"LegacyPackageDialog"_s;
+    else if (mime == u"application/vnd.flatpak.ref"_s || lowerName.endsWith(u".flatpakref"_s))
+        packageView = u"FlatpakReferenceDialog"_s;
+    else if (mime == u"application/vnd.flatpak.repo"_s || lowerName.endsWith(u".flatpakrepo"_s))
+        packageView = u"FlatpakRepositoryDialog"_s;
+    else if (mime == u"application/vnd.flatpak"_s || lowerName.endsWith(u".flatpak"_s))
+        packageView = u"FlatpakBundleDialog"_s;
+    else if (mime == u"application/vnd.snap"_s || lowerName.endsWith(u".snap"_s))
+        packageView = u"SnapPackageDialog"_s;
+    else if (mime == u"application/vnd.microsoft.portable-executable"_s
+             || mime == u"application/x-ms-dos-executable"_s || mime == u"application/x-msdownload"_s
+             || mime == u"application/x-msi"_s || lowerName.endsWith(u".exe"_s) || lowerName.endsWith(u".msi"_s))
+        packageView = u"WindowsPackageDialog"_s;
+    else if (mime == u"application/vnd.android.package-archive"_s || lowerName.endsWith(u".apk"_s)
+             || lowerName.endsWith(u".apks"_s) || lowerName.endsWith(u".xapk"_s))
+        packageView = u"ApkPackageDialog"_s;
+    else if (lowerName.endsWith(u".pkg.tar.zst"_s) || lowerName.endsWith(u".pkg.tar.xz"_s)
+             || lowerName.endsWith(u".pkg.tar.gz"_s))
+        packageView = u"ArchPackageDialog"_s;
+    else if (lowerName.endsWith(u".run"_s) || lowerName.endsWith(u".bin"_s))
+        packageView = u"ExecutableInstallerDialog"_s;
+    if (!appImage && !packageView.isEmpty()) {
+        const bool legacy = packageView == u"LegacyPackageDialog"_s;
+        const bool containerPackage = legacy || packageView == u"ArchPackageDialog"_s;
+        const bool informational = packageView == u"SnapPackageDialog"_s || packageView == u"WindowsPackageDialog"_s
+            || packageView == u"ApkPackageDialog"_s || packageView == u"ExecutableInstallerDialog"_s;
+        logEvent(u"hcvl-file-interceptor.log"_s,
+                 (legacy ? u"BLOCKED: LEGACY_PKG FILE: "_s : u"PACKAGE FILE: "_s) + name);
         if (gui) {
-            const bool rpm = mime == u"application/x-rpm"_s || (!package && path.endsWith(u".rpm"_s));
-            if (dialog(u"LegacyPackageDialog"_s, name, {}, rpm ? u"application-x-rpm"_s : QString())
-                == DialogResult::Accepted)
-                QProcess::startDetached(u"/usr/bin/appfinder"_s, {});
-        } else
+            const bool rpm = mime == u"application/x-rpm"_s || (!package && lowerName.endsWith(u".rpm"_s));
+            if (dialog(packageView, name, {}, rpm ? u"application-x-rpm"_s : QString())
+                == DialogResult::Accepted && !informational) {
+                const QStringList arguments = containerPackage ? QStringList{u"--distrobox"_s}
+                                                                : QStringList{file.absoluteFilePath()};
+                if (!QProcess::startDetached(u"/usr/bin/appfinder"_s, arguments)) {
+                    QTextStream(stderr) << i18n("Could not open AppFinder for %1.", name) << '\n';
+                    return 1;
+                }
+            }
+        } else if (packageView == u"SnapPackageDialog"_s)
+            QTextStream(stdout) << i18n("Snap packages require systemd and do not work on Nitrux, which uses OpenRC: %1", name) << '\n';
+        else if (packageView == u"WindowsPackageDialog"_s)
+            QTextStream(stdout) << i18n("This Windows file requires a separately configured compatibility environment or a Linux alternative: %1", name) << '\n';
+        else if (packageView == u"ApkPackageDialog"_s)
+            QTextStream(stdout) << i18n("Use the installation tools of the corresponding Android or Alpine environment for this APK file: %1", name) << '\n';
+        else if (packageView == u"ExecutableInstallerDialog"_s)
+            QTextStream(stdout) << i18n("HCVL does not execute this file. Check the publisher instructions and use a compatible environment: %1", name) << '\n';
+        else if (legacy)
             QTextStream(stdout) << terminalMessage(u"legacy"_s).replace(u"$header"_s, i18n("Restricted Format"))
                 .replace(u"$message"_s, i18n("Usage of %1 is not supported on the host system.", name));
+        else
+            QTextStream(stdout) << i18n("Open %1 in AppFinder to review installation support for this format.", name) << '\n';
         return 1;
     }
     if (appImage || path.endsWith(u".AppImage"_s) || path.endsWith(u".appimage"_s)) {

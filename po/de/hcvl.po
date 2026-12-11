@@ -21,16 +21,16 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b4043b0b8297e379bc559ab33b6ae9c7a9b4ef6519d3baee53270f0c0dd3d960",
-# "contextual:94c3e27f50216d66acef084805edb79f98f3678784d74bd6157e03d92a5e0d56"]]
-#: src/policybackend.cpp:328
+# "contextual:ab13ea64d52f38060093779a0d768915b956e8488627e210233871e0427cb00c"]]
+#: src/policybackend.cpp:373
 msgid " GB"
 msgstr "GB"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1d09f6fa23235881514da0e5f8f789767e6b28e721fa8b6a30ae7f19aa3ea6e7",
-# "contextual:c61eac6e08b40b1c754cee21cfe0526b0036b2f8bf1363c872682c761d89fb8b"]]
-#: src/policybackend.cpp:330
+# "contextual:ae4b25752016b86c7972c30c2a480260962370fb25c82d438887a8ae6d714d1d"]]
+#: src/policybackend.cpp:375
 msgid " MB"
 msgstr "MB"
 
@@ -45,42 +45,50 @@ msgstr "(c) %1 Einige Rechte vorbehalten. Entwickelt von %2"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
-# "contextual:eaad58dd7410ff1b1b207b836a5052e29c3536ff51540373c8e77629fe154bcd"]]
-#: src/policybackend.cpp:326 src/policybackend.cpp:327
+# "contextual:0efb841e0f9b779fdf4479365dc69c59df6dfee2e12e5b614cb513e576b5b357"]]
+#: src/policybackend.cpp:371 src/policybackend.cpp:372
 msgid "4"
 msgstr "4"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["64a214401e79365952c12c81a68900a8e36de37e9b4d4e6699e4dc2e7c804c4e",
-# "contextual:94c3e27f50216d66acef084805edb79f98f3678784d74bd6157e03d92a5e0d56"]]
-#: src/policybackend.cpp:328
+# "contextual:ab13ea64d52f38060093779a0d768915b956e8488627e210233871e0427cb00c"]]
+#: src/policybackend.cpp:373
 msgid "4 GB"
 msgstr "4 GB"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0af3f98f916241847dcde238f3b66b961043f6406fc1e38b88f51afd34c34707",
-# "contextual:c61eac6e08b40b1c754cee21cfe0526b0036b2f8bf1363c872682c761d89fb8b"]]
-#: src/policybackend.cpp:330
+# "contextual:ae4b25752016b86c7972c30c2a480260962370fb25c82d438887a8ae6d714d1d"]]
+#: src/policybackend.cpp:375
 msgid "512 MB"
 msgstr "512 MB"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["afc9661825daedab9407d96628412b34dabdc07d52d6abcbbcfc64a86a65975f",
-# "contextual:c8e58cd8a75a6b2a8b98ee3f3af6957758256ac4e942bb214cefa2d18f87a39c"]]
-#: src/policybackend.cpp:325
+# "contextual:bc4096b400198b46e81cccdafdd632755627468457629e7ca5b5c41d6c44b2f4"]]
+#: src/policybackend.cpp:370
 msgid "AVX2 Support"
 msgstr "AVX2-Unterstützung"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["db9a4c7d4c195ebf80068dd04120accce1cbfbef342bb43a53cbd651eb96e37b",
-# "contextual:4cd17536af3aee30a6c91580a304421c82259e381f46653f2a383ac039523abc"]]
-#: src/policybackend.cpp:324
+# "contextual:534990e18f8937d74ffa33c62d7752430994dad89b4a0bf6d81251f49026e0cd"]]
+#: src/policybackend.cpp:369
 msgid "CPU"
 msgstr "CPU"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3c1d5d36c955cebe73ef6847f8aad12472b9c52b18ffe7956498a0f36e70ffba",
+# "contextual:1207e9734d5a1c5eeffcf6cc0a0b0b99a6393083079f0fc5e103c0c9fab21227"]]
+#: src/policybackend.cpp:311
+msgid "Could not open AppFinder for %1."
+msgstr "AppFinder für %1 konnte nicht geöffnet werden."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -93,8 +101,8 @@ msgstr "Fehler: Datei nicht gefunden: %1"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1ffda20b9d59a8c10154892c337d9fcaf23effdc35e8d35944a3451cd598f48c",
-# "contextual:6b2180a4e6fc94a920089a8e9ad9418eb5952b85164b7ae87fe685124a635072"]]
-#: src/policybackend.cpp:297
+# "contextual:e2fe593833ca724239e21f67115dac337f1cd76fea2fbd878c45efdcbc634a1e"]]
+#: src/policybackend.cpp:342
 msgid "Execution requires confirmation in a terminal."
 msgstr "Die Ausführung erfordert eine Bestätigung in einer Terminalfenster."
 
@@ -109,27 +117,40 @@ msgstr "Weitere Informationen finden Sie in der Dokumentation."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ea49523d744c40bc900b4462c43132d1c8a8de5216fa8436cc0e8b3e89dddbe3",
-# "contextual:c467495b17cc58e2c1c4bf2882f64d60deae931fe93b5ea37858c7d9eb0d9a92"]]
-#: src/policybackend.cpp:329
+# "contextual:4d8121d497fb68d0b07203a6b195b3a4b5fed4b6aa00df40e0b1e72f776fbd08"]]
+#: src/policybackend.cpp:374
 msgid "GPU"
 msgstr "GPU"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
+# [["d2a0a18471b52d2e474ed5e7505277ee04bf624321be670aee1daea7a0314013",
+# "contextual:d2befe4ffd95a788d5a01b452929959795ae394bb6b3af0a1e1dd543711cffb5"]]
+#: src/policybackend.cpp:322
+msgid ""
+"HCVL does not execute this file. Check the publisher instructions and use a "
+"compatible environment: %1"
+msgstr ""
+"HCVL führt diese Datei nicht aus. Bitte lesen Sie die Anweisungen des "
+"Herstellers und verwenden Sie eine kompatible Umgebung: %1"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
 # [["6950bcee565e893fa0d039206fb92726a701ee82eb3b7b9269140654031de3c6",
-# "contextual:c467495b17cc58e2c1c4bf2882f64d60deae931fe93b5ea37858c7d9eb0d9a92"]]
-#: src/policybackend.cpp:329
+# "contextual:4d8121d497fb68d0b07203a6b195b3a4b5fed4b6aa00df40e0b1e72f776fbd08"]]
+#: src/policybackend.cpp:374
 msgid "Mesa or NVIDIA (OKM)"
 msgstr "Mesa oder NVIDIA (OKM)"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["7deef1d8003840921e4018ad35e0a2f2d03ecc14598aaf5c11bc19238b492a0a",
-# "contextual:79681747648dbdac2b39a93b00b3a8595fe57c0ce90ecfbeca8b5241ee9a707a"]]
-#: src/policybackend.cpp:348
-#, fuzzy
+# [["514d53ff7d65cdebf69447151026a0d44b3145f705b7cddc1f3e61966206c6b1",
+# "contextual:f1d2c7db992d06933959f3e02029e6d12f3bf5e9baf7876cd66b6f8260c27544"]]
+#: src/policybackend.cpp:393
 msgid "Mock dialogs: appimage, legacy, package, vm, hardware"
-msgstr "Mock dialogs: appimage, legacy, package, vm, hardware"
+msgstr ""
+"Simulierte Dialogfelder: AppImage, Legacy, Paket, virtuelle Maschine, "
+"Hardware"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -143,55 +164,65 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["91ca6e662dffd399c5ddd15f317bb66fa813477723991458e47991b51bfd5f47",
-# "contextual:b030c7a799702bc7eb397b3b4eec51ec0040eaa9bb36c8a7e75e97251e268b4c"]]
-#: src/policybackend.cpp:363
+# [["fd5830236655d76941038532d4257b9979ae667374bb66a425d7b005caa3287d",
+# "contextual:399c95882a547910f5b0785aa0a97ac2ec48e037f77c849bd16363d2982fdb08"]]
+#: src/policybackend.cpp:408
 msgid ""
 "Nitrux is running in a Virtual Machine; performance and experience will be severely limited.\n"
 "\n"
 "Dismiss this notification to view the virtualization policy."
 msgstr ""
-"Nitrux läuft in einer virtuellen Maschine; Leistung und Benutzererfahrung werden erheblich eingeschränkt.\n"
+"Nitrux läuft in einer virtuellen Maschine; Leistung und Benutzererfahrung werden daher erheblich eingeschränkt sein.\n"
 "\n"
-"Schließen Sie diese Benachrichtigung, um die Virtualisierungsrichtlinien anzuzeigen."
+"Schließen Sie diese Benachrichtigung, um die Virtualisierungsrichtlinien anzusehen."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["90ebc1bde6f3b1ffd73c3d7db7a421b21d5a4494ef1ce86aee56013edde0a8f7",
-# "contextual:c8e58cd8a75a6b2a8b98ee3f3af6957758256ac4e942bb214cefa2d18f87a39c"]]
-#: src/policybackend.cpp:325
+# "contextual:bc4096b400198b46e81cccdafdd632755627468457629e7ca5b5c41d6c44b2f4"]]
+#: src/policybackend.cpp:370
 msgid "No"
 msgstr "Nein"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
+# [["ae985cb91c09e05e8dcef55e7d1d04f00e6caeecfa845a57a7efecf6e7bb4b38",
+# "contextual:646ee6bdf792b2ec698f9a01e61b84d714b97ac72461506cad73882459f6f77d"]]
+#: src/policybackend.cpp:327
+msgid "Open %1 in AppFinder to review installation support for this format."
+msgstr ""
+"Öffnen Sie %1 in AppFinder, um die Installationsunterstützung für diese "
+"Formatart zu überprüfen."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
 # [["ea528b3b8e2cd48378f521c396d87aa7fd263e2d78b11611e466b199e39226fb",
-# "contextual:e875f00cb958cbd1a8f393c905270cdb993dd09fa8e14ce3d063e7178858bd45"]]
-#: src/policybackend.cpp:326
+# "contextual:6ff4e2d2564964d8affe19a9e7c45a0bd1e4b4cf1a65512621d421c318169772"]]
+#: src/policybackend.cpp:371
 msgid "Physical Cores"
 msgstr "Physische Kerne"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["bf4b0c03c646add9b518fc4f658deba189e5bc4918607186e4570472bf6cb19f",
-# "contextual:94c3e27f50216d66acef084805edb79f98f3678784d74bd6157e03d92a5e0d56"]]
-#: src/policybackend.cpp:328
+# "contextual:ab13ea64d52f38060093779a0d768915b956e8488627e210233871e0427cb00c"]]
+#: src/policybackend.cpp:373
 msgid "RAM"
 msgstr "RAM"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["440668407cc679bac4e158d378bd07ff46beb502607a48ec83cfe94cef5e263f",
-# "contextual:c243e267f22c18d62a4742b09bc605848ae9bcc04f8245d0414efd246c9fe237"]]
-#: src/policybackend.cpp:281
+# "contextual:aecbafe1a6c51388c3bc837eb7ee0d510cd6293f47de851a3374df45b84e0b30"]]
+#: src/policybackend.cpp:324
 msgid "Restricted Format"
 msgstr "Eingeschränkter Format"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["501d52defd2e27556d0f3d923bc9f178974343a61c78de6ff1a97948e3a518de",
-# "contextual:24b5bc814708bcc23d3e43a38094e4207f80ee3216af2080d9b498f2ecc64def"]]
-#: src/policybackend.cpp:300
+# "contextual:5c72243f593c0fbd7cada589caa1125e6e17be2a57455869f2d6bb1cefa2aecd"]]
+#: src/policybackend.cpp:345
 msgid "Run in a sandbox with a temporary home and no network access? [y/N] "
 msgstr ""
 "Möchten Sie die Anwendung in einer Sandbox ohne Netzwerkzugriff ausführen? "
@@ -200,8 +231,8 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7f9fd7c1f6dfca966291d1924b9334a2691eb10157057642d8fa601d48a87cac",
-# "contextual:ed83fd4391c216c7a52a7e6e55427e474e5c18c126374f7343ec42350400f524"]]
-#: src/policybackend.cpp:288
+# "contextual:8f4b43bd79d0241b1de724029adb85ce54d238aeb0ccfde10a9d468dbc4851d7"]]
+#: src/policybackend.cpp:333
 msgid "Select a regular AppImage file and run it as a desktop user."
 msgstr ""
 "Wählen Sie eine normale AppImage-Datei aus und führen Sie sie als Desktop-"
@@ -209,9 +240,21 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
+# [["3fff17db5f4ef692391b98d0857d1d58e488e8573706a5d553de9fe64c746637",
+# "contextual:8c4213bc2f5c5e21270d7502e3f5dae231846b8cab784c5de99c28363ea0d124"]]
+#: src/policybackend.cpp:316
+msgid ""
+"Snap packages require systemd and do not work on Nitrux, which uses OpenRC: "
+"%1"
+msgstr ""
+"Snap-Pakete benötigen systemd und funktionieren nicht unter Nitrux, das "
+"OpenRC verwendet: %1"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
 # [["8a48f8a6ff98026ffc7a22790818946284040f08238c67a3ae0c38b2ac8887f1",
-# "contextual:daac2539c649debd86ffcd0aab899966d5c1b9739cdbe8948ecc9ca27fc54645"]]
-#: src/policybackend.cpp:391
+# "contextual:20037b0cb172148e766de0d1bed05b58d1eefac160d7aba28620e825b2ae0a00"]]
+#: src/policybackend.cpp:436
 msgid "System Specs Warning"
 msgstr "Systemspezifikationswarnung"
 
@@ -227,9 +270,21 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["4bab4c34841388a2cf7edad2204d89a25992d89f36c84199a4f922b468570cde",
-# "contextual:6630ba61e697aac739da8775b6428b7c046286b5972139230342b628854a53af"]]
-#: src/policybackend.cpp:392
+# [["804e41b03b21b3bc6e02c8b2639415b618cc4477f787eada52b40127b4d13f72",
+# "contextual:a8af03c15993813d3f4c3fc41a4f3964ab94e732e625264af34e14d74264fffe"]]
+#: src/policybackend.cpp:318
+msgid ""
+"This Windows file requires a separately configured compatibility environment"
+" or a Linux alternative: %1"
+msgstr ""
+"Dieses Windows-Datei erfordert eine separat konfigurierte "
+"Kompatibilitätsumgebung oder eine Linux-Alternative: %1"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3ad09f157432495d8268e14b1a695e6b63007b23b6f609bfc2a8acf3e79ea705",
+# "contextual:9f774e5eac632ad72be82994f46b09ff285e04185da2f146bdf5d0f89e632404"]]
+#: src/policybackend.cpp:437
 msgid ""
 "This system does not meet the recommended specifications.\n"
 "\n"
@@ -237,37 +292,37 @@ msgid ""
 msgstr ""
 "Dieses System erfüllt nicht die empfohlenen Spezifikationen.\n"
 "\n"
-"Schließen Sie, um weitere Details anzuzeigen."
+"Schließen Sie das Fenster, um weitere Details anzuzeigen."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3e42e385075b9b569620eb6d652cff77b19eab567ee2927d6e1bf901f51d8246",
-# "contextual:eaad58dd7410ff1b1b207b836a5052e29c3536ff51540373c8e77629fe154bcd"]]
-#: src/policybackend.cpp:327
+# "contextual:0efb841e0f9b779fdf4479365dc69c59df6dfee2e12e5b614cb513e576b5b357"]]
+#: src/policybackend.cpp:372
 msgid "Threads"
 msgstr "Threads"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0fba1695ff72807fb4bf06499c11445ef05f6bb8e20c876e9221d50aff1c6fea",
-# "contextual:45c5faddcdb217291d48e5dea4a5fbddc0ebdc6c04563abbccbd3a0e7a25bffd"]]
-#: src/policybackend.cpp:362 src/policybackend.cpp:390
+# "contextual:06e7e068681f0bd224e93168febb6d3a72141d59e4bcbe3300b91cf8f0b12291"]]
+#: src/policybackend.cpp:407 src/policybackend.cpp:435
 msgid "Understood"
 msgstr "Verstanden"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["276ffa1fb4f970104fc7873c371e0af2c6b10b8375e7104b6ca3708c487163f0",
-# "contextual:c61eac6e08b40b1c754cee21cfe0526b0036b2f8bf1363c872682c761d89fb8b"]]
-#: src/policybackend.cpp:330
+# "contextual:ae4b25752016b86c7972c30c2a480260962370fb25c82d438887a8ae6d714d1d"]]
+#: src/policybackend.cpp:375
 msgid "Unknown"
 msgstr "Unbekannt"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["989f66d3f6d64b4af113bf09d3fc3422108afdf33f14e1dbf5d5249559726907",
-# "contextual:def32d4de73d1d485f683fc5e7fa6f1d37d0316baa778a5f6f0912489e33820e"]]
-#: src/policybackend.cpp:295
+# "contextual:68e2cebd82f0a995550aa6bec39cbcda038fddae1a6dad9b05fa1e0f9713ab28"]]
+#: src/policybackend.cpp:340
 msgid "Unmanaged AppImage: %1"
 msgstr "Unverwaltete AppImage: %1"
 
@@ -281,11 +336,11 @@ msgstr "Die Verwendung von $CMD wird auf dem Host-System nicht unterstützt."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["0d032ef516d8d131ad51f5039ccb9fd2356371253de531e8e92f0cd3fd583d95",
-# "contextual:1b951d785078adcb0d343851f7325d4acc02d77271829a2f9428b8ffa8381d3a"]]
-#: src/policybackend.cpp:282
+# [["75342c411046561bfb333ca1c50af39293941575d7668076f96c115e5805b8ea",
+# "contextual:2df28099e4bb1b772312f9bd973adc0dcce079bc558f7735184f32fe11a8ef31"]]
+#: src/policybackend.cpp:325
 msgid "Usage of %1 is not supported on the host system."
-msgstr "Die Verwendung von %1 wird auf dem Host-System nicht unterstützt."
+msgstr "Die Verwendung von %1 wird auf diesem Host-System nicht unterstützt."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -332,32 +387,44 @@ msgstr "Verwenden Sie AppBoxes, Flatpak oder Distrobox."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
+# [["a1ce905d69ff3ce5948ab7f2fbf453dd02d432af4558799886b933a6db61355c",
+# "contextual:e54ee0b4bb573b7f5d7c51f604b5777fc87b484e3b241b19bc0071ffd61aeeaf"]]
+#: src/policybackend.cpp:320
+msgid ""
+"Use the installation tools of the corresponding Android or Alpine "
+"environment for this APK file: %1"
+msgstr ""
+"Verwenden Sie die Installationswerkzeuge der entsprechenden Android- oder "
+"Alpine-Umgebung für diese APK-Datei: %1"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
 # [["ce3c411cac6b6642279ed8546ec8ae36bfa7303a5603962e5c9c66179088bac6",
-# "contextual:a28a08c1750ff8816e4efd7cf840db376c1dee35d5b626903b9e351d6d68c1ef"]]
-#: src/policybackend.cpp:362
+# "contextual:1de20f16abbc0e2e6812baa31548b9c99c2ba9c20fe52fc131642ec3467ccdd8"]]
+#: src/policybackend.cpp:407
 msgid "VM Detected"
 msgstr "VM erkannt"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["de956947095b0d2d6b37423c6783a06048aae630100ef9de7c35d353722cd08f",
-# "contextual:c61eac6e08b40b1c754cee21cfe0526b0036b2f8bf1363c872682c761d89fb8b"]]
-#: src/policybackend.cpp:330
+# "contextual:ae4b25752016b86c7972c30c2a480260962370fb25c82d438887a8ae6d714d1d"]]
+#: src/policybackend.cpp:375
 msgid "VRAM"
 msgstr "VRAM"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["cde9e58a9a4e1f369839d800aebbe5e4c19e2efa9f5791ecda15e9e87eb652e3",
-# "contextual:c8e58cd8a75a6b2a8b98ee3f3af6957758256ac4e942bb214cefa2d18f87a39c"]]
-#: src/policybackend.cpp:325
+# "contextual:bc4096b400198b46e81cccdafdd632755627468457629e7ca5b5c41d6c44b2f4"]]
+#: src/policybackend.cpp:370
 msgid "Yes"
 msgstr "Ja"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["6f24dbb8a1918261a8c1dc00592ae6542afcfea0ac9a94e503abd3fae56291de",
-# "contextual:4cd17536af3aee30a6c91580a304421c82259e381f46653f2a383ac039523abc"]]
-#: src/policybackend.cpp:324
+# "contextual:534990e18f8937d74ffa33c62d7752430994dad89b4a0bf6d81251f49026e0cd"]]
+#: src/policybackend.cpp:369
 msgid "x86_64 with AVX2"
 msgstr "x86_64 mit AVX2"
