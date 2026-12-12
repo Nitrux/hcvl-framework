@@ -6,6 +6,7 @@
 #include <KLocalizedString>
 #include <MauiKit4/Core/mauiapp.h>
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -23,6 +24,7 @@
 #include <QThread>
 #include <cerrno>
 #include <fcntl.h>
+#include <functional>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -105,6 +107,18 @@ static QString output(const QString &program, const QStringList &args = {})
     if (!process.waitForFinished(-1) || process.exitCode() != 0)
         return {};
     return QString::fromLocal8Bit(process.readAllStandardOutput()).trimmed();
+}
+
+// Notifications are sent before any dialog creates a QGuiApplication.
+// Keep an application alive while translating and sending their arguments.
+static int notify(const QString &program, const std::function<QStringList()> &arguments)
+{
+    int argc = 1;
+    char name[] = "hcvl";
+    char *argv[] = {name, nullptr};
+    QCoreApplication app(argc, argv);
+    KLocalizedString::setApplicationDomain("hcvl");
+    return QProcess::execute(program, arguments());
 }
 
 static void logEvent(const QString &file, const QString &event)
@@ -223,7 +237,7 @@ static int runSandboxedAppImage(const QFileInfo &file, bool gui)
     if (!image.open(QIODevice::ReadOnly)) {
         QTextStream(stderr) << image.errorString() << '\n';
         if (gui)
-            QProcess::execute(u"/usr/bin/notify-send"_s, {u"-a"_s, u"System Message"_s, u"HCVL"_s, image.errorString()});
+            notify(u"/usr/bin/notify-send"_s, [&] { return QStringList{u"-a"_s, i18n("System Message"), u"HCVL"_s, image.errorString()}; });
         return 1;
     }
 
@@ -249,10 +263,15 @@ static int runSandboxedAppImage(const QFileInfo &file, bool gui)
     if (process.waitForFinished(-1) && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0)
         return 0;
 
-    const QString message = i18n("The AppImage could not start or exited with an error in the sandbox.");
-    QTextStream(stderr) << message << '\n';
-    if (gui)
-        QProcess::execute(u"/usr/bin/notify-send"_s, {u"-a"_s, u"System Message"_s, u"HCVL"_s, message});
+    if (gui) {
+        notify(u"/usr/bin/notify-send"_s, [&] {
+            const QString message = i18n("The AppImage could not start or exited with an error in the sandbox.");
+            QTextStream(stderr) << message << '\n';
+            return QStringList{u"-a"_s, i18n("System Message"), u"HCVL"_s, message};
+        });
+    } else {
+        QTextStream(stderr) << i18n("The AppImage could not start or exited with an error in the sandbox.") << '\n';
+    }
     return process.exitCode() > 0 ? process.exitCode() : 1;
 }
 
@@ -403,9 +422,9 @@ int systemUseCase()
                                 QRegularExpression::CaseInsensitiveOption);
     if (cpu.contains(u"hypervisor"_s) || vm.match(readText(u"/sys/class/dmi/id/product_name"_s)).hasMatch()) {
         QThread::sleep(5);
-        if (QProcess::execute(u"notify-send"_s, {u"-a"_s, u"System Message"_s, u"-u"_s, u"critical"_s, u"-i"_s, u"dialog-warning"_s,
+        if (notify(u"notify-send"_s, [&] { return QStringList{u"-a"_s, i18n("System Message"), u"-u"_s, u"critical"_s, u"-i"_s, u"dialog-warning"_s,
                 u"-w"_s, u"-A"_s, u"Understood="_s + i18n("Understood"), i18n("VM Detected"),
-                i18n("Nitrux is running in a Virtual Machine; performance and experience will be severely limited.\n\nDismiss this notification to view the virtualization policy.")}) != 0)
+                i18n("Nitrux is running in a Virtual Machine; performance and experience will be severely limited.\n\nDismiss this notification to view the virtualization policy.")}; }) != 0)
             return 1;
         if (graphical())
             dialog(u"VirtualMachineDialog"_s);
@@ -432,9 +451,9 @@ int systemUseCase()
     const bool lowVram = vram > 0 && vram < 512;
     if (ram >= 4096 && cores >= 4 && threads >= 4 && !lowVram)
         return 0;
-    if (QProcess::execute(u"notify-send"_s, {u"-a"_s, u"System Message"_s, u"-u"_s, u"critical"_s, u"--action=Understood="_s + i18n("Understood"),
+    if (notify(u"notify-send"_s, [&] { return QStringList{u"-a"_s, i18n("System Message"), u"-u"_s, u"critical"_s, u"--action=Understood="_s + i18n("Understood"),
             u"-i"_s, u"dialog-warning"_s, i18n("System Specs Warning"),
-            i18n("This system does not meet the recommended specifications.\n\nDismiss to view details.")}) != 0 || !graphical())
+            i18n("This system does not meet the recommended specifications.\n\nDismiss to view details.")}; }) != 0 || !graphical())
         return 1;
     hardwareDialog(field(topology, u"Model name"_s), cpu.contains(u"avx2"_s), cores, threads, ram, gpu, vram);
     return 0;

@@ -423,3 +423,7 @@ msgstr "Sì"
 #: src/policybackend.cpp:369
 msgid "x86_64 with AVX2"
 msgstr "x86_64 con AVX2"
+
+#: src/policybackend.cpp
+msgid "System Message"
+msgstr "Messaggio di sistema"
