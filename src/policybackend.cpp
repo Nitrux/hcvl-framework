@@ -186,7 +186,7 @@ static QString terminalMessage(const QString &name)
         .replace(u"$general_advice"_s, i18n("Use AppBoxes, Flatpak, or Distrobox."))
         .replace(u"$documentation_label"_s, i18n("For details, see the documentation:"))
         .replace(u"$copyright"_s, i18n("(c) %1 Some Rights Reserved. Made by %2", QString::number(QDate::currentDate().year()), u"Nitrux Latinoamericana S.C."_s))
-        .replace(u"$software_management_url"_s, u"https://nxos.org/documentation/software-management/"_s)
+        .replace(u"$software_management_url"_s, u"https://nxos.org/documentation/software-management/appfinder/"_s)
         .replace(u"$dist"_s, dist.isEmpty() ? u"Nitrux"_s : dist);
 }
 
