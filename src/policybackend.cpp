@@ -78,7 +78,8 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
     QGuiApplication app(argc, argv);
     app.setWindowIcon(QIcon::fromTheme(u"system-help"_s));
     app.setOrganizationName(u"Nitrux"_s);
-    app.setOrganizationDomain(u"nxos.org"_s);
+    app.setOrganizationDomain(u"nitrux.org"_s);
+    app.setDesktopFileName(u"org.nitrux.hcvl"_s);
     KLocalizedString::setApplicationDomain("hcvl");
     MauiApp::instance()->setIconName(u"system-help"_s);
     QQmlApplicationEngine engine;
