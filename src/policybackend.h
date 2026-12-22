@@ -4,6 +4,19 @@
 #pragma once
 
 #include <QString>
+#include <QThread>
+#include <functional>
+
+class ApkWorker final : public QThread
+{
+    Q_OBJECT
+public:
+    std::function<void()> install;
+    Q_INVOKABLE void cancel() { requestInterruption(); }
+
+protected:
+    void run() override { install(); }
+};
 
 int packagePolicy(const QString &cmd);
 int intercept(const QString &path);

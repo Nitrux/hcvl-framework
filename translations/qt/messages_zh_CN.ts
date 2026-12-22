@@ -38,6 +38,38 @@ TolkTolk records: [["e8f88f51ccb085ea870b413bf5c4a6425690a42450cfc462ed8450a165d
 TolkTolk records: [["d22e0da590a5c3c2f4e7c232def76dee38bc0ac6550dd963f9019082811d1495", "contextual:970d0cfa30168538593d14e6a01155b0cbd94c9b1a7d8f5e3e78affdad86e2b1"]]</translatorcomment>
             <translation>使用相应Android或Alpine环境的安装工具。分割的Android包需要支持这些包的安装程序。</translation>
         </message>
+        <message>
+            <source>Installing</source>
+            <translation>正在安装</translation>
+        </message>
+        <message>
+            <source>Install in Waydroid</source>
+            <translation>安装到 Waydroid</translation>
+        </message>
+        <message>
+            <source>Unmanaged Android APK</source>
+            <translation>未受管理的 Android APK</translation>
+        </message>
+        <message>
+            <source>Install this application in Waydroid?</source>
+            <translation>要将此应用安装到 Waydroid 吗？</translation>
+        </message>
+        <message>
+            <source>Android Application</source>
+            <translation>Android 应用</translation>
+        </message>
+        <message>
+            <source>Only install APKs from sources you trust. The application stays installed in Waydroid and can access the network.</source>
+            <translation>请仅安装来自可信来源的 APK。此应用将保留在 Waydroid 中，并可访问网络。</translation>
+        </message>
+        <message>
+            <source>On first use, Waydroid downloads the Android images. HCVL then starts the Waydroid session and installs the APK.</source>
+            <translation>首次使用时，Waydroid 会下载 Android 镜像。随后，HCVL 将启动 Waydroid 会话并安装 APK。</translation>
+        </message>
+        <message>
+            <source>Cancelling…</source>
+            <translation>正在取消…</translation>
+        </message>
     </context>
     <context>
         <name>AppImageDialog</name>

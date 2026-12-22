@@ -38,6 +38,38 @@ TolkTolk records: [["21fcc6cd4328ecd76bad391cf2fd3368ed9505978331f8dfcf0ff5cc6be
 TolkTolk records: [["1133ad6dfd4b4bc6bfcf27fff3c095028140771b04cd63eab5eeb98e3c25dfc4", "contextual:5407865a56ed1fa170e6148b61bb5d6eafdfdda6932d2b67243629db27207943"]]</translatorcomment>
             <translation>Use os ferramentas de instalação do ambiente Android ou Alpine correspondente. Pacotes Android divididos requerem um instalador que suporte esses pacotes.</translation>
         </message>
+        <message>
+            <source>Installing</source>
+            <translation>Instalando</translation>
+        </message>
+        <message>
+            <source>Install in Waydroid</source>
+            <translation>Instalar no Waydroid</translation>
+        </message>
+        <message>
+            <source>Unmanaged Android APK</source>
+            <translation>APK Android não gerenciado</translation>
+        </message>
+        <message>
+            <source>Install this application in Waydroid?</source>
+            <translation>Instalar este aplicativo no Waydroid?</translation>
+        </message>
+        <message>
+            <source>Android Application</source>
+            <translation>Aplicativo Android</translation>
+        </message>
+        <message>
+            <source>Only install APKs from sources you trust. The application stays installed in Waydroid and can access the network.</source>
+            <translation>Instale apenas APKs de fontes confiáveis. O aplicativo permanece instalado no Waydroid e pode acessar a rede.</translation>
+        </message>
+        <message>
+            <source>On first use, Waydroid downloads the Android images. HCVL then starts the Waydroid session and installs the APK.</source>
+            <translation>No primeiro uso, o Waydroid baixa as imagens do Android. Em seguida, o HCVL inicia a sessão do Waydroid e instala o APK.</translation>
+        </message>
+        <message>
+            <source>Cancelling…</source>
+            <translation>Cancelando…</translation>
+        </message>
     </context>
     <context>
         <name>AppImageDialog</name>

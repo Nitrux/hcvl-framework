@@ -38,6 +38,38 @@ TolkTolk records: [["c3fc54aa5390dc2c333d4bb596a339d552ad787337c1fdaac3957ca5a7f
 TolkTolk records: [["19753eee31431b0d727cc405e248bfbd1f13af752572eacef31c4f00e3f71a2d", "contextual:cb3a3915f5b7a1155cb8102896b9428d7bc561b0e07ebb6b29b2a89fad715b5f"]]</translatorcomment>
             <translation>Verwenden Sie die Installationswerkzeuge der entsprechenden Android- oder Alpine-Umgebung. Für geteilte Android-Pakete ist ein Installer erforderlich, der diese Paketdateien unterstützt.</translation>
         </message>
+        <message>
+            <source>Installing</source>
+            <translation>Installation läuft</translation>
+        </message>
+        <message>
+            <source>Install in Waydroid</source>
+            <translation>In Waydroid installieren</translation>
+        </message>
+        <message>
+            <source>Unmanaged Android APK</source>
+            <translation>Nicht verwaltete Android-APK</translation>
+        </message>
+        <message>
+            <source>Install this application in Waydroid?</source>
+            <translation>Diese Anwendung in Waydroid installieren?</translation>
+        </message>
+        <message>
+            <source>Android Application</source>
+            <translation>Android-Anwendung</translation>
+        </message>
+        <message>
+            <source>Only install APKs from sources you trust. The application stays installed in Waydroid and can access the network.</source>
+            <translation>Installieren Sie nur APKs aus vertrauenswürdigen Quellen. Die Anwendung bleibt in Waydroid installiert und kann auf das Netzwerk zugreifen.</translation>
+        </message>
+        <message>
+            <source>On first use, Waydroid downloads the Android images. HCVL then starts the Waydroid session and installs the APK.</source>
+            <translation>Beim ersten Start lädt Waydroid die Android-Abbilder herunter. HCVL startet dann die Waydroid-Sitzung und installiert die APK.</translation>
+        </message>
+        <message>
+            <source>Cancelling…</source>
+            <translation>Abbruch läuft…</translation>
+        </message>
     </context>
     <context>
         <name>AppImageDialog</name>

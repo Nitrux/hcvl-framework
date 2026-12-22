@@ -6,6 +6,9 @@ import org.mauikit.controls as Maui
 
 Maui.DialogWindow {
     id: window
+    property bool busy: false
+    property bool cancelling: false
+    signal cancelRequested()
     property bool accepted: false
     property string summary
     property bool confirmExecution: false
@@ -68,9 +71,15 @@ Maui.DialogWindow {
         spacing: Maui.Style.space.small
         Button {
             Layout.fillWidth: true
-            visible: confirmExecution
+            visible: confirmExecution || window.busy
+            enabled: !window.cancelling
             text: qsTr("Cancel")
-            onClicked: window.close()
+            onClicked: {
+                if (window.busy)
+                    window.cancelRequested()
+                else
+                    window.close()
+            }
         }
         Button {
             Layout.fillWidth: true
@@ -80,11 +89,27 @@ Maui.DialogWindow {
         }
         Button {
             Layout.fillWidth: true
+            visible: window.busy
+            enabled: false
+            text: window.acceptText
+            display: Button.TextOnly
+            contentItem: ActionOperationLabel {
+                text: parent.text
+                textFont: parent.font
+                textColor: Maui.Theme.disabledTextColor
+                busy: window.busy
+            }
+        }
+        Button {
+            Layout.fillWidth: true
+            visible: !window.busy
+            enabled: !window.busy
             text: window.acceptText
             Maui.Controls.status: confirmExecution || positiveAction ? Maui.Controls.Positive : Maui.Controls.Normal
             onClicked: {
                 window.accepted = true
-                window.close()
+                if (!window.busy)
+                    window.close()
             }
         }
     }

@@ -409,3 +409,71 @@ msgstr "支持AVX2技术的x86_64架构"
 #: src/policybackend.cpp
 msgid "System Message"
 msgstr "系统消息"
+
+#: src/policybackend.cpp:328
+msgid "Install APKs as a desktop user."
+msgstr "请以桌面用户身份安装 APK。"
+
+#: src/policybackend.cpp:336
+msgid "Installation requires confirmation in a terminal."
+msgstr "需要在终端中确认安装。"
+
+#: src/policybackend.cpp:339
+msgid "Install %1 in Waydroid? First use downloads Android images and requires administrator approval. [y/N] "
+msgstr "要将 %1 安装到 Waydroid 吗？首次使用时将下载 Android 镜像，需要管理员授权。[y/N] "
+
+#: src/policybackend.cpp:377
+msgid "Install Waydroid and waydroid-openrc before installing Android applications."
+msgstr "请先安装 Waydroid 和 waydroid-openrc，然后再安装 Android 应用。"
+
+#: src/policybackend.cpp:392
+msgid "Setting up Waydroid. Downloading Android images may take several minutes."
+msgstr "正在设置 Waydroid。下载 Android 镜像可能需要几分钟。"
+
+#: src/policybackend.cpp:404
+msgid "Waydroid setup was cancelled or failed."
+msgstr "Waydroid 设置已取消或失败。"
+
+#: src/policybackend.cpp:409
+msgid "Waiting for Waydroid to start Android."
+msgstr "正在等待 Waydroid 启动 Android。"
+
+#: src/policybackend.cpp:415
+msgid "Could not start the Waydroid session."
+msgstr "无法启动 Waydroid 会话。"
+
+#: src/policybackend.cpp:443
+msgid "Installing %1 in Waydroid…"
+msgstr "正在将 %1 安装到 Waydroid…"
+
+#: src/policybackend.cpp:451 src/policybackend.cpp:460
+msgid "Waydroid reported a problem installing the APK. Check the Waydroid log."
+msgstr "Waydroid 在安装 APK 时报告了问题。请查看 Waydroid 日志。"
+
+#: src/policybackend.cpp:463
+msgid "Checking whether the app is installed in Waydroid…"
+msgstr "正在检查应用是否已安装到 Waydroid…"
+
+#: src/policybackend.cpp:470
+msgid "%1 was already installed in Waydroid. The update could not be verified."
+msgstr "%1 此前已安装在 Waydroid 中。无法验证更新结果。"
+
+#: src/policybackend.cpp:472
+msgid "%1 is installed in Waydroid."
+msgstr "%1 已安装在 Waydroid 中。"
+
+#: src/policybackend.cpp:477
+msgid "APK sent to Waydroid. Installation could not be verified."
+msgstr "已将 APK 发送到 Waydroid。无法验证安装结果。"
+
+#: src/policybackend.cpp:482
+msgid "Android did not become ready. Check the waydroid-openrc service and your Wayland session."
+msgstr "Android 尚未就绪。请检查 waydroid-openrc 服务和 Wayland 会话。"
+
+#: src/policybackend.cpp:118
+msgid "Cancelled. Android may already have installed the APK. Check Waydroid."
+msgstr "操作已取消。Android 可能已安装该 APK，请在 Waydroid 中检查。"
+
+#: src/policybackend.cpp:119
+msgid "Installation cancelled."
+msgstr "已取消安装。"

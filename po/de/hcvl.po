@@ -432,3 +432,71 @@ msgstr "x86_64 mit AVX2"
 #: src/policybackend.cpp
 msgid "System Message"
 msgstr "Systemmeldung"
+
+#: src/policybackend.cpp:328
+msgid "Install APKs as a desktop user."
+msgstr "Installieren Sie APKs als Desktop-Benutzer."
+
+#: src/policybackend.cpp:336
+msgid "Installation requires confirmation in a terminal."
+msgstr "Die Installation muss in einem Terminal bestätigt werden."
+
+#: src/policybackend.cpp:339
+msgid "Install %1 in Waydroid? First use downloads Android images and requires administrator approval. [y/N] "
+msgstr "%1 in Waydroid installieren? Beim ersten Start werden Android-Abbilder heruntergeladen. Dafür ist eine Administratorbestätigung erforderlich. [y/N] "
+
+#: src/policybackend.cpp:377
+msgid "Install Waydroid and waydroid-openrc before installing Android applications."
+msgstr "Installieren Sie Waydroid und waydroid-openrc, bevor Sie Android-Anwendungen installieren."
+
+#: src/policybackend.cpp:392
+msgid "Setting up Waydroid. Downloading Android images may take several minutes."
+msgstr "Waydroid wird eingerichtet. Das Herunterladen der Android-Abbilder kann mehrere Minuten dauern."
+
+#: src/policybackend.cpp:404
+msgid "Waydroid setup was cancelled or failed."
+msgstr "Die Einrichtung von Waydroid wurde abgebrochen oder ist fehlgeschlagen."
+
+#: src/policybackend.cpp:409
+msgid "Waiting for Waydroid to start Android."
+msgstr "Warten auf den Start von Android in Waydroid."
+
+#: src/policybackend.cpp:415
+msgid "Could not start the Waydroid session."
+msgstr "Die Waydroid-Sitzung konnte nicht gestartet werden."
+
+#: src/policybackend.cpp:443
+msgid "Installing %1 in Waydroid…"
+msgstr "%1 wird in Waydroid installiert…"
+
+#: src/policybackend.cpp:451 src/policybackend.cpp:460
+msgid "Waydroid reported a problem installing the APK. Check the Waydroid log."
+msgstr "Waydroid hat bei der APK-Installation ein Problem gemeldet. Prüfen Sie das Waydroid-Protokoll."
+
+#: src/policybackend.cpp:463
+msgid "Checking whether the app is installed in Waydroid…"
+msgstr "Installation der App in Waydroid wird geprüft…"
+
+#: src/policybackend.cpp:470
+msgid "%1 was already installed in Waydroid. The update could not be verified."
+msgstr "%1 war bereits in Waydroid installiert. Die Aktualisierung konnte nicht überprüft werden."
+
+#: src/policybackend.cpp:472
+msgid "%1 is installed in Waydroid."
+msgstr "%1 ist in Waydroid installiert."
+
+#: src/policybackend.cpp:477
+msgid "APK sent to Waydroid. Installation could not be verified."
+msgstr "APK an Waydroid gesendet. Die Installation konnte nicht überprüft werden."
+
+#: src/policybackend.cpp:482
+msgid "Android did not become ready. Check the waydroid-openrc service and your Wayland session."
+msgstr "Android ist nicht bereit. Prüfen Sie den Dienst waydroid-openrc und Ihre Wayland-Sitzung."
+
+#: src/policybackend.cpp:118
+msgid "Cancelled. Android may already have installed the APK. Check Waydroid."
+msgstr "Vorgang abgebrochen. Android hat die APK möglicherweise bereits installiert. Prüfen Sie dies in Waydroid."
+
+#: src/policybackend.cpp:119
+msgid "Installation cancelled."
+msgstr "Installation abgebrochen."

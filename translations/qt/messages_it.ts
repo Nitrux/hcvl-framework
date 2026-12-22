@@ -38,6 +38,38 @@ TolkTolk records: [["9f7ecbcb2bbe583d65a81ca16b80490863e068fadb9ed75801b0b3f46e7
 TolkTolk records: [["2c7cf0f740a3cd8b7f92d8dfa1ea84ed2cdc549e65ca20b930ce75f19bffa3bb", "contextual:1372707a0edcd9e1737a454393fc29512497635c6648c9b02a958cd22a63a252"]]</translatorcomment>
             <translation>Utilizzare gli strumenti di installazione dell’ambiente Android o Alpine corrispondente. I pacchetti Android divisi richiedono un installatore in grado di gestire tali pacchetti.</translation>
         </message>
+        <message>
+            <source>Installing</source>
+            <translation>Installazione in corso</translation>
+        </message>
+        <message>
+            <source>Install in Waydroid</source>
+            <translation>Installa in Waydroid</translation>
+        </message>
+        <message>
+            <source>Unmanaged Android APK</source>
+            <translation>APK Android non gestito</translation>
+        </message>
+        <message>
+            <source>Install this application in Waydroid?</source>
+            <translation>Installare questa applicazione in Waydroid?</translation>
+        </message>
+        <message>
+            <source>Android Application</source>
+            <translation>Applicazione Android</translation>
+        </message>
+        <message>
+            <source>Only install APKs from sources you trust. The application stays installed in Waydroid and can access the network.</source>
+            <translation>Installa solo APK da fonti attendibili. L’applicazione rimane installata in Waydroid e può accedere alla rete.</translation>
+        </message>
+        <message>
+            <source>On first use, Waydroid downloads the Android images. HCVL then starts the Waydroid session and installs the APK.</source>
+            <translation>Al primo utilizzo Waydroid scarica le immagini Android. HCVL avvia quindi la sessione Waydroid e installa l’APK.</translation>
+        </message>
+        <message>
+            <source>Cancelling…</source>
+            <translation>Annullamento in corso…</translation>
+        </message>
     </context>
     <context>
         <name>AppImageDialog</name>

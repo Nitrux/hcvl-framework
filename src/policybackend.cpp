@@ -9,6 +9,7 @@
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
@@ -20,11 +21,14 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QRegularExpression>
+#include <QSet>
 #include <QTextStream>
 #include <QThread>
 #include <cerrno>
 #include <fcntl.h>
 #include <functional>
+#include <memory>
+#include <optional>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -70,31 +74,64 @@ private:
 
 enum class DialogResult { Failed, Closed, Accepted };
 
-static DialogResult dialog(const QString &component, const QString &subject = {}, const QVariantList &hardware = {}, const QString &icon = {})
+using ApkReport = std::function<void(const QString &)>;
+static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted = nullptr);
+
+static DialogResult dialog(const QString &component, const QString &subject = {}, const QVariantList &hardware = {}, const QString &icon = {}, const QString &apkPath = {})
 {
     int argc = 1;
     char name[] = "hcvl";
     char *argv[] = {name, nullptr};
     QGuiApplication app(argc, argv);
-    app.setWindowIcon(QIcon::fromTheme(u"system-help"_s));
+    const QString windowIcon = apkPath.isEmpty() ? u"system-help"_s : u"application-vnd.android.package-archive"_s;
+    app.setWindowIcon(QIcon::fromTheme(windowIcon));
     app.setOrganizationName(u"Nitrux"_s);
     app.setOrganizationDomain(u"nitrux.org"_s);
     app.setDesktopFileName(u"org.nitrux.hcvl"_s);
     KLocalizedString::setApplicationDomain("hcvl");
-    MauiApp::instance()->setIconName(u"system-help"_s);
+    MauiApp::instance()->setIconName(windowIcon);
     QQmlApplicationEngine engine;
     MauiControlUrls controls(engine.importPathList());
     engine.addUrlInterceptor(&controls);
     engine.rootContext()->setContextProperty(u"packageIcon"_s, icon);
     engine.rootContext()->setContextProperty(u"subject"_s, subject);
     engine.rootContext()->setContextProperty(u"hardwareRows"_s, hardware);
+    int apkResult = 1;
+    std::unique_ptr<ApkWorker> worker;
+    if (!apkPath.isEmpty()) {
+        worker = std::make_unique<ApkWorker>();
+        worker->install = [&] {
+            bool submitted = false;
+            const auto report = [&](const QString &message) {
+                QTextStream(stderr) << message << '\n';
+                QMetaObject::invokeMethod(&engine, [&engine, message] {
+                    engine.rootObjects().first()->setProperty("installStatus", message);
+                }, Qt::QueuedConnection);
+                QProcess::execute(u"/usr/bin/notify-send"_s, {u"-a"_s, i18n("System Message"), u"HCVL"_s, message});
+            };
+            apkResult = runApkInstall(QFileInfo(apkPath), [&](const QString &message) {
+                if (!worker->isInterruptionRequested())
+                    report(message);
+            }, &submitted);
+            if (worker->isInterruptionRequested()) {
+                apkResult = 1;
+                report(submitted ? i18n("Cancelled. Android may already have installed the APK. Check Waydroid.")
+                                 : i18n("Installation cancelled."));
+            }
+        };
+    }
+    engine.rootContext()->setContextProperty(u"apkWorker"_s, worker.get());
     engine.load(QUrl(u"qrc:/qml/views/"_s + component + u".qml"_s));
     if (engine.rootObjects().isEmpty()) {
         engine.removeUrlInterceptor(&controls);
         return DialogResult::Failed;
     }
     app.exec();
+    if (worker)
+        worker->wait();
     engine.removeUrlInterceptor(&controls);
+    if (worker && apkResult != 0)
+        return DialogResult::Failed;
     return engine.rootObjects().first()->property("accepted").toBool() ? DialogResult::Accepted : DialogResult::Closed;
 }
 
@@ -276,6 +313,176 @@ static int runSandboxedAppImage(const QFileInfo &file, bool gui)
     return process.exitCode() > 0 ? process.exitCode() : 1;
 }
 
+static bool isAndroidApk(const QFileInfo &file)
+{
+    // Alpine also uses .apk. Inspect the ZIP directory without extracting files.
+    return file.isFile() && output(u"/usr/bin/python3"_s,
+        {u"-I"_s, u"-c"_s, u"import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); "
+            u"print('apk' if 'AndroidManifest.xml' in z.namelist() else '')"_s,
+         file.absoluteFilePath()}) == u"apk"_s;
+}
+
+static int installApk(const QFileInfo &file, bool gui)
+{
+    if (geteuid() == 0) {
+        QTextStream(stderr) << i18n("Install APKs as a desktop user.") << '\n';
+        return 1;
+    }
+    if (gui)
+        return dialog(u"ApkPackageDialog"_s, file.fileName(), {}, {}, file.absoluteFilePath()) == DialogResult::Accepted ? 0 : 1;
+
+    QTextStream prompt(stderr);
+    if (!isatty(STDIN_FILENO)) {
+        prompt << i18n("Installation requires confirmation in a terminal.") << '\n';
+        return 1;
+    }
+    prompt << i18n("Install %1 in Waydroid? First use downloads Android images and requires administrator approval. [y/N] ", file.fileName()) << Qt::flush;
+    const QString answer = QTextStream(stdin).readLine().trimmed().toLower();
+    if (answer != u"y"_s && answer != u"yes"_s)
+        return 1;
+    return runApkInstall(file, [](const QString &message) { QTextStream(stderr) << message << '\n'; });
+}
+
+static bool apkCancelled()
+{
+    return QThread::currentThread()->isInterruptionRequested();
+}
+
+static bool waitForApkProcess(QProcess &process, int timeout, bool initializer = false)
+{
+    QElapsedTimer elapsed;
+    elapsed.start();
+    while (process.state() != QProcess::NotRunning) {
+        if (apkCancelled() || (timeout >= 0 && elapsed.elapsed() >= timeout)) {
+            if (initializer)
+                process.closeWriteChannel();
+            else
+                process.terminate();
+            if (!process.waitForFinished(initializer ? 30000 : 1000)) {
+                process.kill();
+                process.waitForFinished();
+            }
+            return false;
+        }
+        process.waitForFinished(100);
+    }
+    return !apkCancelled() && process.error() != QProcess::FailedToStart
+        && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
+}
+
+static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted)
+{
+    const QString waydroid = u"/usr/bin/waydroid"_s;
+    if (!QFileInfo(waydroid).isExecutable()) {
+        report(i18n("Install Waydroid and waydroid-openrc before installing Android applications."));
+        return 1;
+    }
+    const auto apkOutput = [](const QString &program, const QStringList &args, int timeout) {
+        if (apkCancelled())
+            return QString();
+        QProcess process;
+        process.start(program, args);
+        return waitForApkProcess(process, timeout) ? QString::fromUtf8(process.readAllStandardOutput()).trimmed() : QString();
+    };
+    const auto initialized = [] {
+        return QFileInfo(u"/var/lib/waydroid/waydroid.cfg"_s).isFile()
+            && QFileInfo(u"/var/lib/waydroid/rootfs"_s).isDir();
+    };
+    if (!initialized()) {
+        report(i18n("Setting up Waydroid. Downloading Android images may take several minutes."));
+        if (apkCancelled())
+            return 1;
+        bool ready;
+        if (submitted) {
+            QProcess setup;
+            setup.start(u"/usr/bin/python3"_s, {u"-I"_s, u"-c"_s, readText(u":/src/waydroid-init.py"_s)});
+            ready = waitForApkProcess(setup, -1, true);
+        } else {
+            ready = QProcess::execute(u"/usr/bin/pkexec"_s, {waydroid, u"init"_s}) == 0;
+        }
+        if (!ready || !initialized()) {
+            report(i18n("Waydroid setup was cancelled or failed."));
+            return 1;
+        }
+    }
+
+    report(i18n("Waiting for Waydroid to start Android."));
+    const QString status = apkOutput(waydroid, {u"status"_s}, 10000);
+    if (apkCancelled())
+        return 1;
+    if (!status.contains(u"Session:\tRUNNING"_s)
+        && !QProcess::startDetached(waydroid, {u"session"_s, u"start"_s})) {
+        report(i18n("Could not start the Waydroid session."));
+        return 1;
+    }
+
+    QElapsedTimer timer;
+    timer.start();
+    while (!apkCancelled() && timer.elapsed() < 120000) {
+        QProcess probe;
+        probe.start(waydroid, {u"prop"_s, u"get"_s, u"sys.boot_completed"_s});
+        if (waitForApkProcess(probe, 5000) && probe.readAllStandardOutput().trimmed() == "1") {
+            // Listing applications is best-effort. It must never prevent sideloading.
+            const auto apps = [&]() -> std::optional<QSet<QString>> {
+                QProcess list;
+                list.start(waydroid, {u"app"_s, u"list"_s});
+                if (!waitForApkProcess(list, 5000))
+                    return std::nullopt;
+                const QString prefix = u"packageName: "_s;
+                QSet<QString> packages;
+                const auto lines = QString::fromUtf8(list.readAllStandardOutput()).split(u'\n');
+                for (const auto &line : lines) {
+                    if (line.startsWith(prefix))
+                        packages.insert(line.mid(prefix.size()).trimmed());
+                }
+                if (packages.isEmpty() && !list.readAllStandardError().trimmed().isEmpty())
+                    return std::nullopt;
+                return packages;
+            };
+            const auto before = apps();
+            report(i18n("Installing %1 in Waydroid…", file.fileName()));
+            if (apkCancelled())
+                return 1;
+            QProcess install;
+            if (submitted)
+                *submitted = true;
+            install.start(waydroid, {u"app"_s, u"install"_s, file.absoluteFilePath()});
+            if (!waitForApkProcess(install, 120000)) {
+                report(i18n("Waydroid reported a problem installing the APK. Check the Waydroid log."));
+                return 1;
+            }
+            // Waydroid writes both progress and errors to stderr even on a zero exit.
+            const QByteArray diagnostics = install.readAllStandardError().trimmed();
+            if (!diagnostics.isEmpty())
+                QTextStream(stderr) << QString::fromLocal8Bit(diagnostics) << '\n';
+            if (diagnostics.contains("Failed to") || diagnostics.contains("session is stopped")
+                || diagnostics.contains("Failed with code")) {
+                report(i18n("Waydroid reported a problem installing the APK. Check the Waydroid log."));
+                return 1;
+            }
+            report(i18n("Checking whether the app is installed in Waydroid…"));
+            const QString package = apkOutput(u"/usr/bin/python3"_s,
+                {u"-I"_s, u"-c"_s, readText(u":/src/apk-package.py"_s), file.absoluteFilePath()}, 5000);
+            for (int attempt = 0; !package.isEmpty() && !apkCancelled() && attempt < 15; ++attempt) {
+                const auto after = apps();
+                if (after && after->contains(package)) {
+                    if (before && before->contains(package))
+                        report(i18n("%1 was already installed in Waydroid. The update could not be verified.", package));
+                    else
+                        report(i18n("%1 is installed in Waydroid.", package));
+                    return 0;
+                }
+                QThread::sleep(1);
+            }
+            report(i18n("APK sent to Waydroid. Installation could not be verified."));
+            return 0;
+        }
+        QThread::sleep(1);
+    }
+    report(i18n("Android did not become ready. Check the waydroid-openrc service and your Wayland session."));
+    return 1;
+}
+
 int intercept(const QString &path)
 {
     QFileInfo file(path);
@@ -321,6 +528,9 @@ int intercept(const QString &path)
             || packageView == u"ApkPackageDialog"_s || packageView == u"ExecutableInstallerDialog"_s;
         logEvent(u"hcvl-file-interceptor.log"_s,
                  (legacy ? u"BLOCKED: LEGACY_PKG FILE: "_s : u"PACKAGE FILE: "_s) + name);
+        if (packageView == u"ApkPackageDialog"_s && !lowerName.endsWith(u".apks"_s)
+            && !lowerName.endsWith(u".xapk"_s) && isAndroidApk(file))
+            return installApk(file, gui);
         if (gui) {
             const bool rpm = mime == u"application/x-rpm"_s || (!package && lowerName.endsWith(u".rpm"_s));
             if (dialog(packageView, name, {}, rpm ? u"application-x-rpm"_s : QString())
