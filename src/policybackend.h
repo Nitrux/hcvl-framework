@@ -25,5 +25,6 @@ protected:
 
 int packagePolicy(const QString &cmd);
 int intercept(const QString &path);
+int launchWaydroid();
 int systemUseCase();
 int mockDialog(const QString &scenario);

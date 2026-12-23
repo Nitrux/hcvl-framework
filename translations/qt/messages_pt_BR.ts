@@ -703,4 +703,15 @@ TolkTolk records: [["21fcc6cd4328ecd76bad391cf2fd3368ed9505978331f8dfcf0ff5cc6be
             <translation>Use uma máquina virtual do Windows no VxM ou uma versão do aplicativo para Linux.</translation>
         </message>
     </context>
+    <context>
+        <name>WaydroidDialog</name>
+        <message>
+            <source>Waydroid Unavailable</source>
+            <translation>Waydroid indisponível</translation>
+        </message>
+        <message>
+            <source>Install Nitrux on a physical computer to use Waydroid.</source>
+            <translation>Instale o Nitrux em um computador físico para usar o Waydroid.</translation>
+        </message>
+    </context>
 </TS>

@@ -176,9 +176,10 @@ msgstr ""
 msgid "Usage: hcvl -f <filename>"
 msgstr ""
 
-#: src/main.cpp:34
+#: src/main.cpp:36
 msgid ""
-"Usage: hcvl -v\n"
+"Usage: hcvl --waydroid\n"
+"       hcvl -v\n"
 "       hcvl -f <filename>\n"
 "       hcvl --mock [appimage|legacy|package|vm|hardware]"
 msgstr ""
@@ -285,4 +286,8 @@ msgstr ""
 
 #: src/policybackend.cpp:119
 msgid "Installation cancelled."
+msgstr ""
+
+#: src/policybackend.cpp:372
+msgid "Waydroid does not work in Nitrux Live sessions or virtual machines."
 msgstr ""

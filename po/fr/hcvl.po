@@ -349,19 +349,17 @@ msgstr "L'utilisation de %1 n'est pas prise en charge sur le système hôte."
 msgid "Usage: hcvl -f <filename>"
 msgstr "Utilisation : hcvl -f <filename>"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["7bc821bb9f73450ba550aa1f83f0997c465f7ac9d2c69fbcddf3769c7e72c904",
-# "contextual:aa7ce94b326d800baa0f406c5aaf6eb8f305bba184c8abd79141f227310c3066"]]
-#: src/main.cpp:34
+#: src/main.cpp:36
 msgid ""
-"Usage: hcvl -v\n"
+"Usage: hcvl --waydroid\n"
+"       hcvl -v\n"
 "       hcvl -f <filename>\n"
 "       hcvl --mock [appimage|legacy|package|vm|hardware]"
 msgstr ""
-"Utilisation : hcvl -v\n"
+"Utilisation : hcvl --waydroid\n"
+"       hcvl -v\n"
 "       hcvl -f <filename>\n"
-"       hcvl --mock [appimage]|Ancien|paket|virtualisation|matériel"
+"       hcvl --mock [appimage|legacy|package|vm|hardware]"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -498,3 +496,7 @@ msgstr "Opération annulée. Android a peut-être déjà installé l’APK. Vér
 #: src/policybackend.cpp:119
 msgid "Installation cancelled."
 msgstr "Installation annulée."
+
+#: src/policybackend.cpp:372
+msgid "Waydroid does not work in Nitrux Live sessions or virtual machines."
+msgstr "Waydroid ne fonctionne ni dans les sessions live de Nitrux ni dans les machines virtuelles."

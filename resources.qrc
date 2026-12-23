@@ -23,5 +23,6 @@
         <file>qml/PolicyDialog.qml</file>
         <file>qml/RequestCard.qml</file>
         <file>qml/views/VirtualMachineDialog.qml</file>
+        <file>qml/views/WaydroidDialog.qml</file>
     </qresource>
 </RCC>

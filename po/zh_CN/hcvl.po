@@ -332,19 +332,17 @@ msgstr "在当前主机系统上不支持使用%1。"
 msgid "Usage: hcvl -f <filename>"
 msgstr "使用方法：hcvl -f <filename>"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["ca7932bc1f5ed8d2b0357eae566b6c8fbd3f3c92f4741344397b5fe8d1c12b03",
-# "contextual:e8faae6bdadd703f59b2a869adc31acf1aa89d2d322472bb62ebeb6dbbb56a7c"]]
-#: src/main.cpp:34
+#: src/main.cpp:36
 msgid ""
-"Usage: hcvl -v\n"
+"Usage: hcvl --waydroid\n"
+"       hcvl -v\n"
 "       hcvl -f <filename>\n"
 "       hcvl --mock [appimage|legacy|package|vm|hardware]"
 msgstr ""
-"用法：hcvl -v\n"
+"用法：hcvl --waydroid\n"
+"       hcvl -v\n"
 "       hcvl -f <filename>\n"
-"       hcvl --mock [appimage]}|传统格式|软件包|虚拟机|硬件"
+"       hcvl --mock [appimage|legacy|package|vm|hardware]"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -477,3 +475,7 @@ msgstr "操作已取消。Android 可能已安装该 APK，请在 Waydroid 中�
 #: src/policybackend.cpp:119
 msgid "Installation cancelled."
 msgstr "已取消安装。"
+
+#: src/policybackend.cpp:372
+msgid "Waydroid does not work in Nitrux Live sessions or virtual machines."
+msgstr "Waydroid 无法在 Nitrux Live 会话或虚拟机中运行。"

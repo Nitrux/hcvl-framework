@@ -334,6 +334,57 @@ static bool isAndroidApk(const QFileInfo &file)
          file.absoluteFilePath()}) == u"apk"_s;
 }
 
+static bool isLiveSession()
+{
+    QFile commandLine(QStringLiteral("/proc/cmdline"));
+    if (commandLine.open(QIODevice::ReadOnly)
+        && commandLine.readAll().simplified().split(' ').contains(QByteArrayLiteral("boot=casper")))
+        return true;
+
+    const QStringList directories {
+        QStringLiteral("/cdrom/casper"),
+        QStringLiteral("/run/live/medium/casper"),
+        QStringLiteral("/run/initramfs/live/casper")
+    };
+    for (const QString &directory : directories) {
+        const QDir dir(directory);
+        if (!dir.entryList({QStringLiteral("*.squashfs"), QStringLiteral("*.dwarfs")},
+                           QDir::Files).isEmpty())
+            return true;
+    }
+    return false;
+}
+
+static bool isVirtualMachine(const QString &cpu)
+{
+    const QRegularExpression vm(u"VirtualBox|VMware|KVM|Bochs|QEMU|Standard PC|Virtual Machine"_s,
+                                QRegularExpression::CaseInsensitiveOption);
+    return cpu.contains(u"hypervisor"_s) || vm.match(readText(u"/sys/class/dmi/id/product_name"_s)).hasMatch();
+}
+
+static bool waydroidUnavailable()
+{
+    return isLiveSession() || isVirtualMachine(readText(u"/proc/cpuinfo"_s));
+}
+
+static int reportWaydroidUnavailable(bool gui)
+{
+    const QString message = i18n("Waydroid does not work in Nitrux Live sessions or virtual machines.");
+    if (gui)
+        dialog(u"WaydroidDialog"_s, message);
+    else
+        QTextStream(stderr) << message << '\n';
+    return 1;
+}
+
+int launchWaydroid()
+{
+    if (waydroidUnavailable())
+        return reportWaydroidUnavailable(geteuid() != 0 && graphical());
+    execl("/usr/bin/waydroid", "waydroid", "show-full-ui", static_cast<char *>(nullptr));
+    return 1;
+}
+
 void ApkWorker::openWaydroid()
 {
     QProcess::startDetached(u"/usr/bin/waydroid"_s, {u"show-full-ui"_s});
@@ -345,6 +396,8 @@ static int installApk(const QFileInfo &file, bool gui)
         QTextStream(stderr) << i18n("Install APKs as a desktop user.") << '\n';
         return 1;
     }
+    if (waydroidUnavailable())
+        return reportWaydroidUnavailable(gui);
     if (gui)
         return dialog(u"ApkPackageDialog"_s, file.fileName(), {}, {}, file.absoluteFilePath()) == DialogResult::Accepted ? 0 : 1;
 
@@ -648,9 +701,7 @@ int mockDialog(const QString &scenario)
 int systemUseCase()
 {
     const QString cpu = readText(u"/proc/cpuinfo"_s);
-    const QRegularExpression vm(u"VirtualBox|VMware|KVM|Bochs|QEMU|Standard PC|Virtual Machine"_s,
-                                QRegularExpression::CaseInsensitiveOption);
-    if (cpu.contains(u"hypervisor"_s) || vm.match(readText(u"/sys/class/dmi/id/product_name"_s)).hasMatch()) {
+    if (isVirtualMachine(cpu)) {
         QThread::sleep(5);
         if (notify(u"notify-send"_s, [&] { return QStringList{u"-a"_s, i18n("System Message"), u"-u"_s, u"critical"_s, u"-i"_s, u"dialog-warning"_s,
                 u"-w"_s, u"-A"_s, u"Understood="_s + i18n("Understood"), i18n("VM Detected"),
