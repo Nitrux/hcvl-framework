@@ -43,6 +43,10 @@ TolkTolk records: [["19753eee31431b0d727cc405e248bfbd1f13af752572eacef31c4f00e3f
             <translation>Installation läuft</translation>
         </message>
         <message>
+            <source>Open Waydroid</source>
+            <translation>Waydroid öffnen</translation>
+        </message>
+        <message>
             <source>Install in Waydroid</source>
             <translation>In Waydroid installieren</translation>
         </message>

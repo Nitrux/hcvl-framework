@@ -9,6 +9,7 @@ Maui.DialogWindow {
     property bool busy: false
     property bool cancelling: false
     signal cancelRequested()
+    signal acceptClicked()
     property bool accepted: false
     property string summary
     property bool confirmExecution: false
@@ -107,6 +108,7 @@ Maui.DialogWindow {
             text: window.acceptText
             Maui.Controls.status: confirmExecution || positiveAction ? Maui.Controls.Positive : Maui.Controls.Normal
             onClicked: {
+                window.acceptClicked()
                 window.accepted = true
                 if (!window.busy)
                     window.close()

@@ -5,6 +5,12 @@ PolicyDialog {
     id: window
     readonly property bool androidApk: !!apkWorker
     property string installStatus
+    property bool installed: false
+    positiveAction: installed
+    onAcceptClicked: {
+        if (installed)
+            apkWorker.openWaydroid()
+    }
     confirmExecution: androidApk && !accepted
     onCancelRequested: {
         cancelling = true
@@ -18,13 +24,16 @@ PolicyDialog {
     }
     property Connections workerEvents: Connections {
         target: apkWorker
+        function onInstallationVerified() {
+            window.installed = true
+        }
         function onFinished() {
             window.busy = false
             window.cancelling = false
         }
     }
     onClosing: function(event) { if (busy) event.accepted = false }
-    acceptText: busy ? qsTr("Installing") : confirmExecution ? qsTr("Install in Waydroid") : qsTranslate("PolicyDialog", "OK")
+    acceptText: busy ? qsTr("Installing") : confirmExecution ? qsTr("Install in Waydroid") : installed ? qsTr("Open Waydroid") : qsTranslate("PolicyDialog", "OK")
     title: androidApk ? qsTr("Unmanaged Android APK") : qsTr("APK Package")
     summary: cancelling ? qsTr("Cancelling…") : installStatus || (androidApk ? qsTr("Install this application in Waydroid?") : qsTr("Android and Alpine Linux both use the APK extension for different package formats."))
 

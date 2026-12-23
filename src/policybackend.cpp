@@ -75,7 +75,7 @@ private:
 enum class DialogResult { Failed, Closed, Accepted };
 
 using ApkReport = std::function<void(const QString &)>;
-static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted = nullptr);
+static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted = nullptr, bool *verified = nullptr);
 
 static DialogResult dialog(const QString &component, const QString &subject = {}, const QVariantList &hardware = {}, const QString &icon = {}, const QString &apkPath = {})
 {
@@ -102,6 +102,7 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
         worker = std::make_unique<ApkWorker>();
         worker->install = [&] {
             bool submitted = false;
+            bool verified = false;
             const auto report = [&](const QString &message) {
                 QTextStream(stderr) << message << '\n';
                 QMetaObject::invokeMethod(&engine, [&engine, message] {
@@ -112,11 +113,13 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
             apkResult = runApkInstall(QFileInfo(apkPath), [&](const QString &message) {
                 if (!worker->isInterruptionRequested())
                     report(message);
-            }, &submitted);
+            }, &submitted, &verified);
             if (worker->isInterruptionRequested()) {
                 apkResult = 1;
                 report(submitted ? i18n("Cancelled. Android may already have installed the APK. Check Waydroid.")
                                  : i18n("Installation cancelled."));
+            } else if (verified) {
+                Q_EMIT worker->installationVerified();
             }
         };
     }
@@ -322,6 +325,11 @@ static bool isAndroidApk(const QFileInfo &file)
          file.absoluteFilePath()}) == u"apk"_s;
 }
 
+void ApkWorker::openWaydroid()
+{
+    QProcess::startDetached(u"/usr/bin/waydroid"_s, {u"show-full-ui"_s});
+}
+
 static int installApk(const QFileInfo &file, bool gui)
 {
     if (geteuid() == 0) {
@@ -370,7 +378,7 @@ static bool waitForApkProcess(QProcess &process, int timeout, bool initializer =
         && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
 }
 
-static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted)
+static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted, bool *verified)
 {
     const QString waydroid = u"/usr/bin/waydroid"_s;
     if (!QFileInfo(waydroid).isExecutable()) {
@@ -466,6 +474,8 @@ static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *s
             for (int attempt = 0; !package.isEmpty() && !apkCancelled() && attempt < 15; ++attempt) {
                 const auto after = apps();
                 if (after && after->contains(package)) {
+                    if (verified)
+                        *verified = true;
                     if (before && before->contains(package))
                         report(i18n("%1 was already installed in Waydroid. The update could not be verified.", package));
                     else

@@ -14,6 +14,11 @@ public:
     std::function<void()> install;
     Q_INVOKABLE void cancel() { requestInterruption(); }
 
+    Q_INVOKABLE void openWaydroid();
+
+Q_SIGNALS:
+    void installationVerified();
+
 protected:
     void run() override { install(); }
 };
