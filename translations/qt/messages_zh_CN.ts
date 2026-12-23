@@ -681,16 +681,16 @@ TolkTolk records: [["64869b2eb2f29bae837ff43968b3d608989bf48be429d4541938c254f25
             <translation>此文件适用于Windows系统，无法作为原生Linux应用程序运行。</translation>
         </message>
         <message>
-            <source>Windows Compatibility</source>
-            <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8b1e308177b9478c1e674e745bf5b99645cf17f0fc73fb02ec98ff47822224ad", "contextual:60a2afa6631c3f93e1b7fbf60ec268d5030dda02ea80f7dca891937fb415d04c"]]</translatorcomment>
-            <translation>Windows兼容性</translation>
+            <source>Run in a Virtual Machine</source>
+            <translation>在虚拟机中运行</translation>
         </message>
         <message>
-            <source>A compatible Wine environment may run this application. Compatibility depends on the application.</source>
-            <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["51b88416dbf99f44f9b7333f26392095e06470397dc01d3e070a7a25a4e7e54a", "contextual:c35af92172d44ebf525e1b41e819180d097a2e2013c7222fdfc463e826ac57ba"]]</translatorcomment>
-            <translation>一个兼容的Wine环境可能运行此应用程序。兼容性取决于具体的应用程序。</translation>
+            <source>Create a Windows VM in VxM and copy this file into it. GPU passthrough requires two GPUs, IOMMU and UEFI boot support.</source>
+            <translation>在 VxM 中创建 Windows 虚拟机并将文件复制到其中。GPU 直通需要双 GPU、IOMMU 和 UEFI 启动支持。</translation>
+        </message>
+        <message>
+            <source>Open VxM</source>
+            <translation>打开 VxM</translation>
         </message>
         <message>
             <source>Installation</source>
@@ -699,10 +699,8 @@ TolkTolk records: [["e8f88f51ccb085ea870b413bf5c4a6425690a42450cfc462ed8450a165d
             <translation>安装</translation>
         </message>
         <message>
-            <source>Use a separately configured Windows compatibility environment or a Linux version of the application.</source>
-            <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fb64ac0e73916701196dfad46f79bb487f89999ba7984457394d1e8197939a36", "contextual:9f69ad1672eefed5bc8e0d13a8340e4c083a6f996b8833e63dc473bdc4ee1776"]]</translatorcomment>
-            <translation>使用单独配置的Windows兼容环境或该应用程序的Linux版本。</translation>
+            <source>Use a Windows VM in VxM or a Linux version of the application.</source>
+            <translation>请使用 VxM 中的 Windows 虚拟机或该应用的 Linux 版本。</translation>
         </message>
     </context>
 </TS>

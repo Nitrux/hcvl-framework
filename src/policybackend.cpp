@@ -22,6 +22,7 @@
 #include <QQmlContext>
 #include <QRegularExpression>
 #include <QSet>
+#include <QStandardPaths>
 #include <QTextStream>
 #include <QThread>
 #include <cerrno>
@@ -96,6 +97,11 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
     engine.rootContext()->setContextProperty(u"packageIcon"_s, icon);
     engine.rootContext()->setContextProperty(u"subject"_s, subject);
     engine.rootContext()->setContextProperty(u"hardwareRows"_s, hardware);
+    QString vxm;
+    if (component == u"WindowsPackageDialog"_s) {
+        vxm = QStandardPaths::findExecutable(u"vxm-gui"_s);
+        engine.rootContext()->setContextProperty(u"vxmAvailable"_s, !vxm.isEmpty());
+    }
     int apkResult = 1;
     std::unique_ptr<ApkWorker> worker;
     if (!apkPath.isEmpty()) {
@@ -135,7 +141,10 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
     engine.removeUrlInterceptor(&controls);
     if (worker && apkResult != 0)
         return DialogResult::Failed;
-    return engine.rootObjects().first()->property("accepted").toBool() ? DialogResult::Accepted : DialogResult::Closed;
+    const bool accepted = engine.rootObjects().first()->property("accepted").toBool();
+    if (accepted && !vxm.isEmpty() && !QProcess::startDetached(vxm, {}))
+        return DialogResult::Failed;
+    return accepted ? DialogResult::Accepted : DialogResult::Closed;
 }
 
 static QString output(const QString &program, const QStringList &args = {})

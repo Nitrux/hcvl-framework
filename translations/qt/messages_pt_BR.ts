@@ -681,16 +681,16 @@ TolkTolk records: [["bb7c655a94cc285bbebedf37216c36cffd43212d78e418db7d839ac7d47
             <translation>Este arquivo é destinado ao Windows e não pode ser executado como um aplicativo Linux nativo.</translation>
         </message>
         <message>
-            <source>Windows Compatibility</source>
-            <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fc966c1d59e78b609856576dcf4d97c442f81b367b012cf352fdfb0ab662e030", "contextual:08a6aee73b380e06e8df920a17e019e51c23db6a49712df38a6e96200bd4002c"]]</translatorcomment>
-            <translation>Compatibilidade com Windows</translation>
+            <source>Run in a Virtual Machine</source>
+            <translation>Executar em uma máquina virtual</translation>
         </message>
         <message>
-            <source>A compatible Wine environment may run this application. Compatibility depends on the application.</source>
-            <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["020d8f3948938df34dd7b9152762d58c78e916d273a51a8e854b825c51807c3b", "contextual:94d65ad000cf86891c053341ce3af17c48d41bf41d84431544036da2c90f61c4"]]</translatorcomment>
-            <translation>Uma ambiente compatível com o Wine pode executar este aplicativo. A compatibilidade depende do próprio aplicativo.</translation>
+            <source>Create a Windows VM in VxM and copy this file into it. GPU passthrough requires two GPUs, IOMMU and UEFI boot support.</source>
+            <translation>Crie uma máquina virtual do Windows no VxM e copie o arquivo para ela. O passthrough de GPU exige duas GPUs e suporte a IOMMU e à inicialização UEFI.</translation>
+        </message>
+        <message>
+            <source>Open VxM</source>
+            <translation>Abrir VxM</translation>
         </message>
         <message>
             <source>Installation</source>
@@ -699,10 +699,8 @@ TolkTolk records: [["21fcc6cd4328ecd76bad391cf2fd3368ed9505978331f8dfcf0ff5cc6be
             <translation>Instalação</translation>
         </message>
         <message>
-            <source>Use a separately configured Windows compatibility environment or a Linux version of the application.</source>
-            <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8a9092a0c16d298c99f206e46daa70d5473a62efda6df9a7a244b583bb33c335", "contextual:cb65df825668a5d54e7bdb559a805878a6a841a925cc59444500ee3aa344c0b0"]]</translatorcomment>
-            <translation>Use um ambiente de compatibilidade com Windows configurado separadamente ou uma versão do aplicativo para Linux.</translation>
+            <source>Use a Windows VM in VxM or a Linux version of the application.</source>
+            <translation>Use uma máquina virtual do Windows no VxM ou uma versão do aplicativo para Linux.</translation>
         </message>
     </context>
 </TS>
