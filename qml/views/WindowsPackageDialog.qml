@@ -9,7 +9,7 @@ PolicyDialog {
         RequestCard {
             heading: qsTr("Windows Compatibility")
             description: qsTr("A compatible Wine environment may run this application. Compatibility depends on the application.")
-            iconName: "application-x-executable"
+            iconName: "application-x-ms-dos-executable"
             subjectText: subject
         },
         DetailsCard {
