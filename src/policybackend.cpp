@@ -22,6 +22,7 @@
 #include <QQmlContext>
 #include <QRegularExpression>
 #include <QSet>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QThread>
@@ -76,9 +77,9 @@ private:
 enum class DialogResult { Failed, Closed, Accepted };
 
 using ApkReport = std::function<void(const QString &)>;
-static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted = nullptr, bool *verified = nullptr);
+static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted = nullptr, bool *verified = nullptr, bool setupOnly = false);
 
-static DialogResult dialog(const QString &component, const QString &subject = {}, const QVariantList &hardware = {}, const QString &icon = {}, const QString &apkPath = {})
+static DialogResult dialog(const QString &component, const QString &subject = {}, const QVariantList &hardware = {}, const QString &icon = {}, const QString &apkPath = {}, bool setupOnly = false, bool mockWaydroid = false)
 {
     int argc = 1;
     char name[] = "hcvl";
@@ -104,7 +105,7 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
     }
     int apkResult = 1;
     std::unique_ptr<ApkWorker> worker;
-    if (!apkPath.isEmpty()) {
+    if (mockWaydroid || setupOnly || !apkPath.isEmpty()) {
         worker = std::make_unique<ApkWorker>();
         worker->install = [&] {
             bool submitted = false;
@@ -114,12 +115,29 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
                 QMetaObject::invokeMethod(&engine, [&engine, message] {
                     engine.rootObjects().first()->setProperty("installStatus", message);
                 }, Qt::QueuedConnection);
+                if (mockWaydroid)
+                    return;
                 QProcess::execute(u"/usr/bin/notify-send"_s, {u"-a"_s, i18n("System Message"), u"HCVL"_s, message});
             };
+            if (mockWaydroid) {
+                for (const auto &message : {i18n("Setting up Waydroid. Downloading Android images may take several minutes."),
+                                            i18n("Waiting for Waydroid to start Android.")}) {
+                    report(message);
+                    for (int tick = 0; tick < 40; ++tick) {
+                        if (worker->isInterruptionRequested()) {
+                            report(i18n("Installation cancelled."));
+                            return;
+                        }
+                        QThread::msleep(100);
+                    }
+                }
+                Q_EMIT worker->installationVerified();
+                return;
+            }
             apkResult = runApkInstall(QFileInfo(apkPath), [&](const QString &message) {
                 if (!worker->isInterruptionRequested())
                     report(message);
-            }, &submitted, &verified);
+            }, &submitted, &verified, setupOnly);
             if (worker->isInterruptionRequested()) {
                 apkResult = 1;
                 report(submitted ? i18n("Cancelled. Android may already have installed the APK. Check Waydroid.")
@@ -139,7 +157,7 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
     if (worker)
         worker->wait();
     engine.removeUrlInterceptor(&controls);
-    if (worker && apkResult != 0)
+    if (worker && !mockWaydroid && apkResult != 0)
         return DialogResult::Failed;
     const bool accepted = engine.rootObjects().first()->property("accepted").toBool();
     if (accepted && !vxm.isEmpty() && !QProcess::startDetached(vxm, {}))
@@ -377,10 +395,23 @@ static int reportWaydroidUnavailable(bool gui)
     return 1;
 }
 
+static bool waydroidInitialized()
+{
+    const auto config = u"/var/lib/waydroid/waydroid.cfg"_s;
+    if (!QFileInfo(config).isFile() || !QFileInfo(u"/var/lib/waydroid/rootfs"_s).isDir())
+        return false;
+    const QSettings settings(config, QSettings::IniFormat);
+    const QDir images(settings.value(u"waydroid/images_path"_s, u"/var/lib/waydroid/images"_s).toString());
+    return QFileInfo(images, u"system.img"_s).size() > 0 && QFileInfo(images, u"vendor.img"_s).size() > 0;
+}
+
 int launchWaydroid()
 {
     if (waydroidUnavailable())
         return reportWaydroidUnavailable(geteuid() != 0 && graphical());
+    if (geteuid() != 0 && graphical() && !waydroidInitialized()
+        && dialog(u"WaydroidDialog"_s, {}, {}, {}, {}, true) != DialogResult::Accepted)
+        return 1;
     execl("/usr/bin/waydroid", "waydroid", "show-full-ui", static_cast<char *>(nullptr));
     return 1;
 }
@@ -440,7 +471,7 @@ static bool waitForApkProcess(QProcess &process, int timeout, bool initializer =
         && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
 }
 
-static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted, bool *verified)
+static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted, bool *verified, bool setupOnly)
 {
     const QString waydroid = u"/usr/bin/waydroid"_s;
     if (!QFileInfo(waydroid).isExecutable()) {
@@ -454,7 +485,9 @@ static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *s
         process.start(program, args);
         return waitForApkProcess(process, timeout) ? QString::fromUtf8(process.readAllStandardOutput()).trimmed() : QString();
     };
-    const auto initialized = [] {
+    const auto initialized = [setupOnly] {
+        if (setupOnly)
+            return waydroidInitialized();
         return QFileInfo(u"/var/lib/waydroid/waydroid.cfg"_s).isFile()
             && QFileInfo(u"/var/lib/waydroid/rootfs"_s).isDir();
     };
@@ -465,7 +498,7 @@ static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *s
         bool ready;
         if (submitted) {
             QProcess setup;
-            setup.start(u"/usr/bin/python3"_s, {u"-I"_s, u"-c"_s, readText(u":/src/waydroid-init.py"_s)});
+            setup.start(u"/usr/bin/python3"_s, {u"-I"_s, u"-c"_s, readText(u":/src/waydroid-init.py"_s), setupOnly ? u"VANILLA"_s : QString()});
             ready = waitForApkProcess(setup, -1, true);
         } else {
             ready = QProcess::execute(u"/usr/bin/pkexec"_s, {waydroid, u"init"_s}) == 0;
@@ -492,6 +525,10 @@ static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *s
         QProcess probe;
         probe.start(waydroid, {u"prop"_s, u"get"_s, u"sys.boot_completed"_s});
         if (waitForApkProcess(probe, 5000) && probe.readAllStandardOutput().trimmed() == "1") {
+            if (setupOnly) {
+                *verified = true;
+                return 0;
+            }
             // Listing applications is best-effort. It must never prevent sideloading.
             const auto apps = [&]() -> std::optional<QSet<QString>> {
                 QProcess list;
@@ -683,6 +720,8 @@ int mockDialog(const QString &scenario)
     DialogResult result;
     if (scenario == u"hardware"_s)
         result = hardwareDialog(u"Example CPU"_s, true, 2, 4, 2048, u"Example GPU"_s, 256);
+    else if (scenario == u"waydroid"_s)
+        result = dialog(u"WaydroidDialog"_s, {}, {}, {}, {}, false, true);
     else if (scenario == u"vm"_s)
         result = dialog(u"VirtualMachineDialog"_s);
     else if (scenario == u"package"_s)
@@ -692,7 +731,7 @@ int mockDialog(const QString &scenario)
     else if (scenario == u"appimage"_s)
         result = dialog(u"AppImageDialog"_s, u"example.AppImage"_s);
     else {
-        QTextStream(stderr) << i18n("Mock dialogs: appimage, legacy, package, vm, hardware") << '\n';
+        QTextStream(stderr) << i18n("Mock dialogs: appimage, legacy, package, vm, hardware, waydroid") << '\n';
         return 1;
     }
     return result == DialogResult::Failed ? 1 : 0;

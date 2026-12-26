@@ -36,6 +36,8 @@ def cancel(*_):
 initializer.connect_to_signal("Finished", finished)
 initializer.connect_to_signal("Interrupted", loop.quit)
 channels = load_channels()["channels"]
+if sys.argv[1:2] == ["VANILLA"]:
+    channels["system_type"] = "VANILLA"
 initializer.Init({key: channels[key] for key in ("system_channel", "vendor_channel", "system_type")})
 # HCVL closes the input pipe on cancellation.
 GLib.io_add_watch(sys.stdin, GLib.IO_HUP, cancel)

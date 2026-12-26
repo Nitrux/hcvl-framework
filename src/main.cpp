@@ -33,6 +33,6 @@ int main(int argc, char **argv)
     if (action == u"-f"_s && argc == 3)
         return intercept(QFile::decodeName(argv[2]));
 
-    QTextStream(stderr) << i18n("Usage: hcvl --waydroid\n       hcvl -v\n       hcvl -f <filename>\n       hcvl --mock [appimage|legacy|package|vm|hardware]") << '\n';
+    QTextStream(stderr) << i18n("Usage: hcvl --waydroid\n       hcvl -v\n       hcvl -f <filename>\n       hcvl --mock [appimage|legacy|package|vm|hardware|waydroid]") << '\n';
     return 1;
 }

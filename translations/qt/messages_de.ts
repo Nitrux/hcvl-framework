@@ -713,5 +713,33 @@ TolkTolk records: [["c3fc54aa5390dc2c333d4bb596a339d552ad787337c1fdaac3957ca5a7f
             <source>Install Nitrux on a physical computer to use Waydroid.</source>
             <translation>Installieren Sie Nitrux auf einem physischen Computer, um Waydroid zu verwenden.</translation>
         </message>
+        <message>
+            <source>Set up Waydroid</source>
+            <translation>Waydroid einrichten</translation>
+        </message>
+        <message>
+            <source>Cancelling…</source>
+            <translation>Abbruch läuft…</translation>
+        </message>
+        <message>
+            <source>Waydroid needs to download Android system and vendor images before you can run Android applications.</source>
+            <translation>Waydroid muss die Android-System- und Herstellerabbilder herunterladen, bevor du Android-Anwendungen ausführen kannst.</translation>
+        </message>
+        <message>
+            <source>Setting up</source>
+            <translation>Einrichtung läuft</translation>
+        </message>
+        <message>
+            <source>Download and Install</source>
+            <translation>Herunterladen und installieren</translation>
+        </message>
+        <message>
+            <source>Android for Waydroid</source>
+            <translation>Android für Waydroid</translation>
+        </message>
+        <message>
+            <source>This one-time download may take several minutes. Administrator authorization may be required.</source>
+            <translation>Dieser einmalige Download kann mehrere Minuten dauern. Möglicherweise ist eine Administratorfreigabe erforderlich.</translation>
+        </message>
     </context>
 </TS>

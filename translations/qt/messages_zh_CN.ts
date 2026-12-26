@@ -713,5 +713,33 @@ TolkTolk records: [["e8f88f51ccb085ea870b413bf5c4a6425690a42450cfc462ed8450a165d
             <source>Install Nitrux on a physical computer to use Waydroid.</source>
             <translation>请在实体计算机上安装 Nitrux 以使用 Waydroid。</translation>
         </message>
+        <message>
+            <source>Set up Waydroid</source>
+            <translation>设置 Waydroid</translation>
+        </message>
+        <message>
+            <source>Cancelling…</source>
+            <translation>正在取消…</translation>
+        </message>
+        <message>
+            <source>Waydroid needs to download Android system and vendor images before you can run Android applications.</source>
+            <translation>Waydroid 需要先下载 Android 系统镜像和厂商镜像，才能运行 Android 应用。</translation>
+        </message>
+        <message>
+            <source>Setting up</source>
+            <translation>正在设置</translation>
+        </message>
+        <message>
+            <source>Download and Install</source>
+            <translation>下载并安装</translation>
+        </message>
+        <message>
+            <source>Android for Waydroid</source>
+            <translation>适用于 Waydroid 的 Android 系统</translation>
+        </message>
+        <message>
+            <source>This one-time download may take several minutes. Administrator authorization may be required.</source>
+            <translation>只需下载一次，可能需要几分钟。此操作可能需要管理员授权。</translation>
+        </message>
     </context>
 </TS>

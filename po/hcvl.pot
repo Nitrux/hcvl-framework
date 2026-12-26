@@ -79,7 +79,7 @@ msgid "Mesa or NVIDIA (OKM)"
 msgstr ""
 
 #: src/policybackend.cpp:393
-msgid "Mock dialogs: appimage, legacy, package, vm, hardware"
+msgid "Mock dialogs: appimage, legacy, package, vm, hardware, waydroid"
 msgstr ""
 
 #: src/policybackend.cpp:170
@@ -181,7 +181,7 @@ msgid ""
 "Usage: hcvl --waydroid\n"
 "       hcvl -v\n"
 "       hcvl -f <filename>\n"
-"       hcvl --mock [appimage|legacy|package|vm|hardware]"
+"       hcvl --mock [appimage|legacy|package|vm|hardware|waydroid]"
 msgstr ""
 
 #: src/policybackend.cpp:171

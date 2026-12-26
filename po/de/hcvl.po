@@ -147,10 +147,10 @@ msgstr "Mesa oder NVIDIA (OKM)"
 # [["514d53ff7d65cdebf69447151026a0d44b3145f705b7cddc1f3e61966206c6b1",
 # "contextual:f1d2c7db992d06933959f3e02029e6d12f3bf5e9baf7876cd66b6f8260c27544"]]
 #: src/policybackend.cpp:393
-msgid "Mock dialogs: appimage, legacy, package, vm, hardware"
+msgid "Mock dialogs: appimage, legacy, package, vm, hardware, waydroid"
 msgstr ""
 "Simulierte Dialogfelder: AppImage, Legacy, Paket, virtuelle Maschine, "
-"Hardware"
+"Hardware, waydroid"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -355,12 +355,12 @@ msgid ""
 "Usage: hcvl --waydroid\n"
 "       hcvl -v\n"
 "       hcvl -f <filename>\n"
-"       hcvl --mock [appimage|legacy|package|vm|hardware]"
+"       hcvl --mock [appimage|legacy|package|vm|hardware|waydroid]"
 msgstr ""
 "Verwendung: hcvl --waydroid\n"
 "       hcvl -v\n"
 "       hcvl -f <filename>\n"
-"       hcvl --mock [appimage|legacy|package|vm|hardware]"
+"       hcvl --mock [appimage|legacy|package|vm|hardware|waydroid]"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
