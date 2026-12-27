@@ -36,14 +36,19 @@ include(ECMFindQmlModule)
 set(QT_NO_PRIVATE_MODULE_WARNING ON CACHE BOOL
     "MauiKit uses Qt's private WaylandClient API" FORCE)
 
-find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2)
+find_package(Qt6 ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core DBus Gui Qml Quick QuickControls2)
 find_package(KF6 ${REQUIRED_KF6_VERSION} REQUIRED COMPONENTS CoreAddons I18n WindowSystem)
+find_package(LibArchive REQUIRED)
 find_package(MauiKit4 ${REQUIRED_MAUIKIT_VERSION} REQUIRED)
 
 ecm_find_qmlmodule(org.mauikit.controls 1.0)
 
 add_executable(hcvl
     src/main.cpp
+    src/androidapk.cpp
+    src/androidapk.h
+    src/waydroidinitializer.cpp
+    src/waydroidinitializer.h
     src/policybackend.cpp
     src/policybackend.h
     resources.qrc
@@ -53,6 +58,8 @@ set_target_properties(hcvl PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_D
 
 target_link_libraries(hcvl PRIVATE
     Qt6::Core
+    Qt6::DBus
+    LibArchive::LibArchive
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick

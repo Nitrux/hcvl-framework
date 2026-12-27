@@ -36,6 +36,7 @@ $APT_COMMAND install -y --no-install-recommends \
     equivs \
     gettext \
     gnupg2 \
+    libarchive-dev \
     libkf6coreaddons-dev \
     libkf6i18n-dev \
     libkf6notifications-dev \

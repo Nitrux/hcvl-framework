@@ -2,6 +2,8 @@
 // Copyright 2024-2026 Nitrux Latinoamericana S.C.
 
 #include "policybackend.h"
+#include "androidapk.h"
+#include "waydroidinitializer.h"
 
 #include <KLocalizedString>
 #include <MauiKit4/Core/mauiapp.h>
@@ -343,15 +345,6 @@ static int runSandboxedAppImage(const QFileInfo &file, bool gui)
     return process.exitCode() > 0 ? process.exitCode() : 1;
 }
 
-static bool isAndroidApk(const QFileInfo &file)
-{
-    // Alpine also uses .apk. Inspect the ZIP directory without extracting files.
-    return file.isFile() && output(u"/usr/bin/python3"_s,
-        {u"-I"_s, u"-c"_s, u"import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); "
-            u"print('apk' if 'AndroidManifest.xml' in z.namelist() else '')"_s,
-         file.absoluteFilePath()}) == u"apk"_s;
-}
-
 static bool isLiveSession()
 {
     QFile commandLine(QStringLiteral("/proc/cmdline"));
@@ -393,6 +386,17 @@ static int reportWaydroidUnavailable(bool gui)
     else
         QTextStream(stderr) << message << '\n';
     return 1;
+}
+
+static QString waydroidImageType()
+{
+    const QSettings config(u"/var/lib/waydroid/waydroid.cfg"_s, QSettings::IniFormat);
+    const auto ota = config.value(u"waydroid/system_ota"_s).toString();
+    const QSettings channels(u"/usr/share/waydroid-extra/channels.cfg"_s, QSettings::IniFormat);
+    const QSettings preference(u"/etc/maui-settings/waydroid.conf"_s, QSettings::IniFormat);
+    const auto fallback = preference.value(u"waydroid/image"_s, channels.value(u"channels/system_type"_s));
+    const auto type = ota.isEmpty() ? fallback.toString() : QFileInfo(ota).baseName();
+    return type == u"GAPPS"_s || type == u"FOSS"_s ? type : u"VANILLA"_s;
 }
 
 static bool waydroidInitialized()
@@ -485,25 +489,23 @@ static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *s
         process.start(program, args);
         return waitForApkProcess(process, timeout) ? QString::fromUtf8(process.readAllStandardOutput()).trimmed() : QString();
     };
-    const auto initialized = [setupOnly] {
-        if (setupOnly)
-            return waydroidInitialized();
-        return QFileInfo(u"/var/lib/waydroid/waydroid.cfg"_s).isFile()
-            && QFileInfo(u"/var/lib/waydroid/rootfs"_s).isDir();
-    };
-    if (!initialized()) {
+    if (!waydroidInitialized()) {
         report(i18n("Setting up Waydroid. Downloading Android images may take several minutes."));
         if (apkCancelled())
             return 1;
         bool ready;
-        if (submitted) {
-            QProcess setup;
-            setup.start(u"/usr/bin/python3"_s, {u"-I"_s, u"-c"_s, readText(u":/src/waydroid-init.py"_s), setupOnly ? u"VANILLA"_s : QString()});
-            ready = waitForApkProcess(setup, -1, true);
+        const auto helper = u"/usr/libexec/maui-settings-waydroid"_s;
+        if (QFileInfo::exists(u"/var/lib/waydroid/waydroid.cfg"_s) && QFileInfo(helper).isExecutable()) {
+            QProcess recovery;
+            recovery.start(u"/usr/bin/pkexec"_s, {helper, u"install"_s, waydroidImageType()});
+            ready = waitForApkProcess(recovery, -1, true);
+        } else if (submitted) {
+            WaydroidInitializer initializer;
+            ready = initializer.initialize(waydroidImageType());
         } else {
-            ready = QProcess::execute(u"/usr/bin/pkexec"_s, {waydroid, u"init"_s}) == 0;
+            ready = QProcess::execute(u"/usr/bin/pkexec"_s, {waydroid, u"init"_s, u"-s"_s, waydroidImageType()}) == 0;
         }
-        if (!ready || !initialized()) {
+        if (!ready || !waydroidInitialized()) {
             report(i18n("Waydroid setup was cancelled or failed."));
             return 1;
         }
@@ -568,8 +570,7 @@ static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *s
                 return 1;
             }
             report(i18n("Checking whether the app is installed in Waydroid…"));
-            const QString package = apkOutput(u"/usr/bin/python3"_s,
-                {u"-I"_s, u"-c"_s, readText(u":/src/apk-package.py"_s), file.absoluteFilePath()}, 5000);
+            const QString package = apkCancelled() ? QString() : androidPackage(file);
             for (int attempt = 0; !package.isEmpty() && !apkCancelled() && attempt < 15; ++attempt) {
                 const auto after = apps();
                 if (after && after->contains(package)) {

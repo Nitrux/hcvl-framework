@@ -1,8 +1,6 @@
 <!DOCTYPE RCC>
 <RCC>
     <qresource prefix="/">
-        <file>src/apk-package.py</file>
-        <file>src/waydroid-init.py</file>
         <file>qml/main.qml</file>
         <file>qml/views/AppImageDialog.qml</file>
         <file>qml/DetailsCard.qml</file>
