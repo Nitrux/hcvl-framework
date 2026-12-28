@@ -12,6 +12,8 @@ PolicyDialog {
 
     title: setup ? qsTr("Set up Waydroid") : qsTr("Waydroid Unavailable")
     summary: !setup ? subject : cancelling ? qsTr("Cancelling…") : installStatus || qsTr("Waydroid needs to download Android system and vendor images before you can run Android applications.")
+    summaryLabel.Layout.minimumHeight: setup ? Math.ceil(summaryMetrics.height * 2) : 0
+    property FontMetrics summaryMetrics: FontMetrics { font: window.summaryLabel.font }
     confirmExecution: setup && !accepted
     acceptText: busy ? qsTr("Setting up") : confirmExecution ? qsTr("Download and Install") : qsTranslate("PolicyDialog", "OK")
     onAcceptedChanged: {

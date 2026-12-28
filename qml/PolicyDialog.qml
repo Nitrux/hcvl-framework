@@ -7,6 +7,7 @@ import org.mauikit.controls as Maui
 Maui.DialogWindow {
     id: window
     property bool busy: false
+    property alias summaryLabel: header.label2
     property bool cancelling: false
     signal cancelRequested()
     signal acceptClicked()
@@ -124,6 +125,7 @@ Maui.DialogWindow {
         spacing: Maui.Style.space.small
 
         Maui.SectionHeader {
+            id: header
             Layout.fillWidth: true
             text1: window.title
             text2: window.summary
