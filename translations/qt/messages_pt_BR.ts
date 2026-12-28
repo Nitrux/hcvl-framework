@@ -734,6 +734,18 @@ TolkTolk records: [["21fcc6cd4328ecd76bad391cf2fd3368ed9505978331f8dfcf0ff5cc6be
             <translation>Baixar e instalar</translation>
         </message>
         <message>
+            <source>Available Images</source>
+            <translation>Imagens disponíveis</translation>
+        </message>
+        <message>
+            <source>Includes Google apps and services.</source>
+            <translation>Inclui aplicativos e serviços do Google.</translation>
+        </message>
+        <message>
+            <source>Standard Android image without Google apps or services.</source>
+            <translation>Imagem padrão do Android sem aplicativos ou serviços do Google.</translation>
+        </message>
+        <message>
             <source>Android for Waydroid</source>
             <translation>Android para o Waydroid</translation>
         </message>

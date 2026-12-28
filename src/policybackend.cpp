@@ -79,7 +79,9 @@ private:
 enum class DialogResult { Failed, Closed, Accepted };
 
 using ApkReport = std::function<void(const QString &)>;
-static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted = nullptr, bool *verified = nullptr, bool setupOnly = false);
+static QString waydroidImageType();
+static bool waydroidInitialized();
+static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted = nullptr, bool *verified = nullptr, bool setupOnly = false, const QString &selectedImage = {});
 
 static DialogResult dialog(const QString &component, const QString &subject = {}, const QVariantList &hardware = {}, const QString &icon = {}, const QString &apkPath = {}, bool setupOnly = false, bool mockWaydroid = false)
 {
@@ -139,7 +141,7 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
             apkResult = runApkInstall(QFileInfo(apkPath), [&](const QString &message) {
                 if (!worker->isInterruptionRequested())
                     report(message);
-            }, &submitted, &verified, setupOnly);
+            }, &submitted, &verified, setupOnly, worker->selectedImage);
             if (worker->isInterruptionRequested()) {
                 apkResult = 1;
                 report(submitted ? i18n("Cancelled. Android may already have installed the APK. Check Waydroid.")
@@ -150,6 +152,16 @@ static DialogResult dialog(const QString &component, const QString &subject = {}
         };
     }
     engine.rootContext()->setContextProperty(u"apkWorker"_s, worker.get());
+    if (component == u"WaydroidDialog"_s) {
+        const bool firstRun = mockWaydroid || (setupOnly && !QFileInfo::exists(u"/var/lib/waydroid/waydroid.cfg"_s));
+        QString installedImage;
+        if (firstRun && waydroidInitialized()) {
+            const QSettings config(u"/var/lib/waydroid/waydroid.cfg"_s, QSettings::IniFormat);
+            installedImage = QFileInfo(config.value(u"waydroid/system_ota"_s).toString()).baseName();
+        }
+        engine.rootContext()->setContextProperty(u"installedImage"_s, installedImage);
+        engine.rootContext()->setContextProperty(u"preferredImage"_s, firstRun ? waydroidImageType() : QString());
+    }
     engine.load(QUrl(u"qrc:/qml/views/"_s + component + u".qml"_s));
     if (engine.rootObjects().isEmpty()) {
         engine.removeUrlInterceptor(&controls);
@@ -475,7 +487,7 @@ static bool waitForApkProcess(QProcess &process, int timeout, bool initializer =
         && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
 }
 
-static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted, bool *verified, bool setupOnly)
+static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *submitted, bool *verified, bool setupOnly, const QString &selectedImage)
 {
     const QString waydroid = u"/usr/bin/waydroid"_s;
     if (!QFileInfo(waydroid).isExecutable()) {
@@ -501,7 +513,7 @@ static int runApkInstall(const QFileInfo &file, const ApkReport &report, bool *s
             ready = waitForApkProcess(recovery, -1, true);
         } else if (submitted) {
             WaydroidInitializer initializer;
-            ready = initializer.initialize(waydroidImageType());
+            ready = initializer.initialize(selectedImage.isEmpty() ? waydroidImageType() : selectedImage);
         } else {
             ready = QProcess::execute(u"/usr/bin/pkexec"_s, {waydroid, u"init"_s, u"-s"_s, waydroidImageType()}) == 0;
         }

@@ -734,6 +734,18 @@ TolkTolk records: [["e8f88f51ccb085ea870b413bf5c4a6425690a42450cfc462ed8450a165d
             <translation>下载并安装</translation>
         </message>
         <message>
+            <source>Available Images</source>
+            <translation>可用镜像</translation>
+        </message>
+        <message>
+            <source>Includes Google apps and services.</source>
+            <translation>包含 Google 应用和服务。</translation>
+        </message>
+        <message>
+            <source>Standard Android image without Google apps or services.</source>
+            <translation>不含 Google 应用和服务的标准 Android 镜像。</translation>
+        </message>
+        <message>
             <source>Android for Waydroid</source>
             <translation>适用于 Waydroid 的 Android 系统</translation>
         </message>

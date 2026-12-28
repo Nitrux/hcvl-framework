@@ -10,7 +10,9 @@
 class ApkWorker final : public QThread
 {
     Q_OBJECT
+    Q_PROPERTY(QString selectedImage MEMBER selectedImage)
 public:
+    QString selectedImage;
     std::function<void()> install;
     Q_INVOKABLE void cancel() { requestInterruption(); }
 
